@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#faf6eb">
-  <title>Wedding Card QR Generator | Priyank &amp; Amita</title>
+  <title>Wedding Card QR Generator | Priyank &amp; Amitha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
@@ -454,7 +454,7 @@
   <div class="wrap">
     <header class="head">
       <div class="ornament">✿ ✦ ❀</div>
-      <h1>Priyank &amp; Amita</h1>
+      <h1>Priyank &amp; Amitha</h1>
       <p>Minimal botanical wedding QR card generator — clean, airy cards with minimum details so guests scan to see more.</p>
       <div class="nav-links">
         <a href="index.html">← Preview Invitation</a>
@@ -651,7 +651,7 @@
         fontSerif: "'Cormorant Garamond', Georgia, serif",
         fontScript: "'Alex Brush', 'Cormorant Garamond', cursive",
         fontSans: "Arial, sans-serif",
-        waMessage: (name, url) => `Dear ${name},\n\nWith love and joy, we invite you to celebrate the wedding of Priyank & Amita! 💐\n\nTap your personal invitation link here:\n${url}\n\nWe can't wait to celebrate with you! ♥`
+        waMessage: (name, url) => `Dear ${name},\n\nWith love and joy, we invite you to celebrate the wedding of Priyank & Amitha! 💐\n\nTap your personal invitation link here:\n${url}\n\nWe can't wait to celebrate with you! ♥`
       },
       ml: {
         kicker: 'വിവാഹ ക്ഷണക്കത്ത്',
@@ -1219,7 +1219,7 @@
         fillSpacedText(ctx, c.kicker, W / 2, 244, 10);
       }
 
-      // 5. Stacked minimalist couple names (PRIYANK / AND / AMITA)
+      // 5. Stacked minimalist couple names (PRIYANK / AND / AMITHA)
       ctx.fillStyle = t.title;
       if (lang === 'ml') {
         ctx.font = `700 66px ${c.fontSerif}`;
@@ -1238,7 +1238,7 @@
         fillSpacedText(ctx, c.andWord, W / 2, 444, 10);
         ctx.fillStyle = t.title;
         ctx.font = `500 84px 'Cormorant Garamond', Georgia, serif`;
-        fillSpacedText(ctx, 'AMITA', W / 2, 524, 24);
+        fillSpacedText(ctx, 'AMITHA', W / 2, 524, 24);
       }
 
       // 6. Clean, borderless, botanical-styled olive QR code straight on the paper
@@ -1506,14 +1506,14 @@
         try {
           $('status').textContent = 'Packing all wedding cards into a ZIP file…';
           const zip = new JSZip();
-          const folder = zip.folder('Priyank-Amita-Wedding-Cards');
+          const folder = zip.folder('Priyank-Amitha-Wedding-Cards');
           for (const item of generatedCards) {
             const base64 = item.dataUrl.split(',')[1];
             folder.file(item.fileName, base64, { base64: true });
           }
           const blob = await zip.generateAsync({ type: 'blob' });
           const zipUrl = URL.createObjectURL(blob);
-          downloadDataUrl(zipUrl, 'Priyank-Amita-Wedding-Cards.zip');
+          downloadDataUrl(zipUrl, 'Priyank-Amitha-Wedding-Cards.zip');
           window.setTimeout(() => URL.revokeObjectURL(zipUrl), 3000);
           $('status').textContent = `Downloaded ZIP with ${generatedCards.length} wedding card${generatedCards.length === 1 ? '' : 's'}.`;
           btn.disabled = false;

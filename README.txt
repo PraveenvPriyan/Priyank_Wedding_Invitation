@@ -1,4 +1,4 @@
-PRIYANK & AMITA — SIMPLE PERSONALIZED WEDDING INVITATION + QR GENERATOR
+PRIYANK & AMITHA — SIMPLE PERSONALIZED WEDDING INVITATION + QR GENERATOR
 
 Files:
 - index.html: the animated wedding invitation and personalized guest welcome popup.
