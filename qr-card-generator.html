@@ -466,7 +466,7 @@
       <div class="grid-form">
         <div>
           <label class="lbl" for="baseUrl">Public Invitation Website URL</label>
-          <input id="baseUrl" type="url" placeholder="https://yourdomain.com/" autocomplete="url">
+          <input id="baseUrl" type="url" value="https://weddinginvitationpriyankamita.vercel.app/" placeholder="https://weddinginvitationpriyankamita.vercel.app/" autocomplete="url">
           <div class="hint">Enter your live public link to <b>index.html</b>. Each card's QR code automatically includes <code>?guest=Name</code> (and <code>&amp;lang=ml</code> for Malayalam cards).</div>
 
           <div class="field-row">
@@ -669,11 +669,15 @@
     let selectedTheme = 'olive';
     let generatedCards = []; // { name, fileName, url, canvas, dataUrl }
 
-    // Restore saved base URL if present
+    const DEFAULT_BASE_URL = 'https://weddinginvitationpriyankamita.vercel.app/';
+
+    // Restore saved base URL if present, otherwise keep the default live site URL
     try {
       const savedUrl = localStorage.getItem('pa_qr_base_url');
-      if (savedUrl) $('baseUrl').value = savedUrl;
-    } catch (_) { }
+      $('baseUrl').value = savedUrl || DEFAULT_BASE_URL;
+    } catch (_) {
+      $('baseUrl').value = DEFAULT_BASE_URL;
+    }
 
     // Update default greeting/footer when switching card language
     $('cardLang').addEventListener('change', () => {
