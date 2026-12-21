@@ -1,0 +1,1549 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf6eb">
+  <title>Wedding Card QR Generator | Priyank &amp; Amita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine: #3d4d2c;
+      --rose: #718355;
+      --gold: #b89447;
+      --gold-soft: #d7c38f;
+      --cream: #faf6eb;
+      --ink: #333c29;
+      --muted: #666d56;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      background: radial-gradient(ellipse at top, #fffefb, #f3ecda 60%, #e4dec8);
+      color: var(--ink);
+      font-family: Arial, 'Noto Serif Malayalam', sans-serif;
+      min-height: 100svh;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .head .ornament {
+      color: var(--gold);
+      letter-spacing: .38em;
+      font-size: 16px;
+    }
+
+    .head h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(34px, 6vw, 52px);
+      font-weight: 600;
+      color: var(--wine);
+      margin: 6px 0 4px;
+      line-height: 1.08;
+    }
+
+    .head p {
+      margin: 6px auto 12px;
+      max-width: 600px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 12px;
+      color: var(--wine);
+      background: #fffaf0;
+      border: 1px solid var(--gold-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: background .2s, color .2s;
+    }
+
+    .nav-links a:hover {
+      background: var(--wine);
+      color: #fff8ef;
+    }
+
+    .panel {
+      background: #fffdf9f2;
+      border: 1px solid var(--gold-soft);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 14px 40px #3d4d2c14;
+      outline: 4px solid #fffaf0;
+    }
+
+    .grid-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 780px) {
+      .grid-form {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 20px 24px;
+      }
+
+      .span-full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    label.lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--wine);
+      margin-bottom: 6px;
+    }
+
+    input[type="url"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #d9c6ab;
+      border-radius: 10px;
+      font: 14px/1.5 Arial, 'Noto Serif Malayalam', sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px #c49a5228;
+    }
+
+    textarea {
+      min-height: 155px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .field-row {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .field-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .themes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .themes {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .theme-btn {
+      border: 2px solid #dfd5bd;
+      border-radius: 12px;
+      padding: 9px 6px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink);
+      transition: border-color .2s, transform .18s, box-shadow .2s;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .theme-btn.active {
+      border-color: var(--wine);
+      box-shadow: 0 6px 16px #3d4d2c22;
+      font-weight: 700;
+      color: var(--wine);
+    }
+
+    .swatch {
+      width: 42px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid #c9ba92;
+    }
+
+    .sw-olive {
+      background: linear-gradient(135deg, #fdfbf4 0%, #dcd9bf 50%, #3d4d2c 100%);
+    }
+
+    .sw-cream {
+      background: linear-gradient(135deg, #fffdf8 0%, #f5e2c8 60%, #681b3d 100%);
+    }
+
+    .sw-rose {
+      background: linear-gradient(135deg, #fff5f7 0%, #efd2db 60%, #b65b76 100%);
+    }
+
+    .sw-wine {
+      background: linear-gradient(135deg, #531330 0%, #7d254b 60%, #c49a52 100%);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button.btn {
+      border: 1px solid var(--wine);
+      border-radius: 999px;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #3b4b2a, #5a6f41);
+      color: #fdfaf0;
+      font: 600 13px Arial, 'Noto Serif Malayalam', sans-serif;
+      letter-spacing: .02em;
+      cursor: pointer;
+      box-shadow: 0 7px 18px #3b4b2a29;
+      transition: transform .18s, box-shadow .18s, opacity .18s;
+    }
+
+    button.btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px #3b4b2a38;
+    }
+
+    button.btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    button.btn.secondary {
+      background: linear-gradient(135deg, #fffaf0, #f3e0c2);
+      color: var(--wine);
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px #3d4d2c12;
+    }
+
+    button.btn.ghost {
+      background: transparent;
+      color: var(--muted);
+      border-color: #d9c6ab;
+      box-shadow: none;
+    }
+
+    #status {
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--wine);
+      min-height: 20px;
+    }
+
+    .tip {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      background: #fff4df;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #624638;
+    }
+
+    /* Cards Output Grid */
+    .results-head {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 30px 0 14px;
+    }
+
+    .results-head.show {
+      display: flex;
+    }
+
+    .results-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      color: var(--wine);
+      margin: 0;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card-item {
+      background: #fffdf9;
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 12px 30px #3d4d2c14;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      break-inside: avoid;
+    }
+
+    .card-preview {
+      width: 100%;
+      aspect-ratio: 1080 / 1500;
+      border-radius: 10px;
+      display: block;
+      box-shadow: 0 6px 18px #3c182818;
+      background: #fff8ef;
+    }
+
+    .card-meta {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+      padding: 0 4px;
+    }
+
+    .card-meta strong {
+      display: block;
+      color: var(--wine);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .card-actions button,
+    .card-actions a {
+      text-decoration: none;
+      text-align: center;
+      border: 1px solid var(--gold-soft);
+      border-radius: 999px;
+      padding: 8px 10px;
+      font: 600 12px/1.2 Arial, 'Noto Serif Malayalam', sans-serif;
+      cursor: pointer;
+      background: #fffaf0;
+      color: var(--wine);
+      transition: background .18s, color .18s, border-color .18s;
+    }
+
+    .card-actions .act-primary {
+      background: var(--wine);
+      color: #fff8ef;
+      border-color: var(--wine);
+      grid-column: 1 / -1;
+      padding: 10px 12px;
+    }
+
+    .card-actions button:hover,
+    .card-actions a:hover {
+      background: var(--wine);
+      color: #fff8ef;
+      border-color: var(--wine);
+    }
+
+    .card-actions .act-wa {
+      background: #eefaf1;
+      color: #1f6b3a;
+      border-color: #b7e1c4;
+    }
+
+    .card-actions .act-wa:hover {
+      background: #1f6b3a;
+      color: #ffffff;
+      border-color: #1f6b3a;
+    }
+
+    #qrScratch {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      width: 520px;
+      height: 520px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .head,
+      .panel,
+      .results-head,
+      .card-meta,
+      .card-actions {
+        display: none !important;
+      }
+
+      .results {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10mm;
+        padding: 6mm;
+      }
+
+      .card-item {
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+        page-break-inside: avoid;
+      }
+
+      .card-preview {
+        box-shadow: none;
+        border: 1px solid #d9c5a0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div class="ornament">✿ ✦ ❀</div>
+      <h1>Priyank &amp; Amita</h1>
+      <p>Minimal botanical wedding QR card generator — clean, airy cards with minimum details so guests scan to see more.</p>
+      <div class="nav-links">
+        <a href="index.html">← Preview Invitation</a>
+        <a href="qr-generator.html">Simple QR Generator</a>
+      </div>
+    </header>
+
+    <section class="panel" aria-label="Card generator settings">
+      <div class="grid-form">
+        <div>
+          <label class="lbl" for="baseUrl">Public Invitation Website URL</label>
+          <input id="baseUrl" type="url" placeholder="https://yourdomain.com/" autocomplete="url">
+          <div class="hint">Enter your live public link to <b>index.html</b>. Each card's QR code automatically includes <code>?guest=Name</code> (and <code>&amp;lang=ml</code> for Malayalam cards).</div>
+
+          <div class="field-row">
+            <div>
+              <label class="lbl" for="cardLang">Card Language</label>
+              <select id="cardLang">
+                <option value="en">English</option>
+                <option value="ml">മലയാളം (Malayalam)</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="greetPrefix">Greeting Label</label>
+              <input id="greetPrefix" type="text" placeholder="Dear" value="Specially Invited">
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <label class="lbl" for="rsvpNote">Bottom Note (Optional)</label>
+            <input id="rsvpNote" type="text" placeholder="We can't wait to celebrate with you!" value="We can't wait to celebrate with you!">
+          </div>
+
+          <div style="margin-top:14px">
+            <label class="lbl">Card Theme</label>
+            <div class="themes" role="radiogroup" aria-label="Card design theme">
+              <button type="button" class="theme-btn active" data-theme="olive">
+                <span class="swatch sw-olive" aria-hidden="true"></span>
+                <span>Olive &amp; Cream</span>
+              </button>
+              <button type="button" class="theme-btn" data-theme="cream">
+                <span class="swatch sw-cream" aria-hidden="true"></span>
+                <span>Royal Cream</span>
+              </button>
+              <button type="button" class="theme-btn" data-theme="rose">
+                <span class="swatch sw-rose" aria-hidden="true"></span>
+                <span>Blush Rose</span>
+              </button>
+              <button type="button" class="theme-btn" data-theme="wine">
+                <span class="swatch sw-wine" aria-hidden="true"></span>
+                <span>Royal Wine</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="lbl" for="names">Guest Names (One Per Line)</label>
+          <textarea id="names" placeholder="Rajesh &amp; Family&#10;Anu Thomas&#10;Uncle Suresh&#10;Dr. Meera Nair"></textarea>
+          <div class="hint">Paste up to 300 guests at once. Duplicate names are removed automatically. Malayalam names work too!</div>
+        </div>
+
+        <div class="span-full">
+          <div class="actions">
+            <button type="button" class="btn" id="generate">✿ Generate Invitation Cards</button>
+            <button type="button" class="btn secondary" id="downloadZip" disabled>⬇ Download All Cards (ZIP)</button>
+            <button type="button" class="btn secondary" id="print" disabled>🖨 Print Cards</button>
+            <button type="button" class="btn ghost" id="clear">Clear</button>
+          </div>
+          <div id="status" role="status" aria-live="polite"></div>
+          <div class="tip">
+            <b>Best for WhatsApp &amp; Print:</b> Every card exports as a crisp <b>1080 × 1500 px PNG</b> with high error-correction QR codes (Level H), so it looks sharp on phones and scans reliably even after WhatsApp compression. Requires internet access to load the QR generator library.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="results-head" id="resultsHead">
+      <h2 id="resultsTitle">Generated Cards</h2>
+      <span class="hint" id="resultsSub">Tap Download, Share, or WhatsApp on any guest's card.</span>
+    </div>
+    <section id="results" class="results" aria-live="polite"></section>
+  </div>
+
+  <div id="qrScratch" aria-hidden="true"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+
+    const THEMES = {
+      olive: {
+        bgTop: '#fcfbf7',
+        bgMid: '#f6f4ec',
+        bgBot: '#ecebe2',
+        wash: 'rgba(130, 152, 126, 0.16)',
+        washDeep: 'rgba(72, 102, 82, 0.11)',
+        wireLine: '#385746',
+        title: '#5e5d3a',
+        kicker: '#6d7055',
+        text: '#47523f',
+        muted: '#737963',
+        guestText: '#394b3b',
+        leafLight: '#8ab096',
+        leafMid: '#587f69',
+        leafDark: '#264d3e',
+        berryGold: '#c2b068',
+        stem: '#5f6343',
+        qrFinder: '#265040',
+        qrData: '#665f3d',
+        heart: '#5d7a64',
+        script: '#465e4c',
+        hairline: '#9fa68e'
+      },
+      cream: {
+        bgTop: '#fffefb',
+        bgMid: '#f9f5ec',
+        bgBot: '#efe7d8',
+        wash: 'rgba(196, 154, 82, 0.13)',
+        washDeep: 'rgba(140, 102, 52, 0.09)',
+        wireLine: '#8b6d3f',
+        title: '#681b3d',
+        kicker: '#8f7245',
+        text: '#583f47',
+        muted: '#867060',
+        guestText: '#681b3d',
+        leafLight: '#d8be89',
+        leafMid: '#b59352',
+        leafDark: '#785a2c',
+        berryGold: '#c49a52',
+        stem: '#8a7043',
+        qrFinder: '#681b3d',
+        qrData: '#8a6838',
+        heart: '#b65b76',
+        script: '#681b3d',
+        hairline: '#cbb07f'
+      },
+      rose: {
+        bgTop: '#fffcfd',
+        bgMid: '#f8f2f5',
+        bgBot: '#eee4e9',
+        wash: 'rgba(182, 91, 118, 0.14)',
+        washDeep: 'rgba(145, 72, 98, 0.09)',
+        wireLine: '#8c5368',
+        title: '#6a3850',
+        kicker: '#946175',
+        text: '#5c414d',
+        muted: '#876b76',
+        guestText: '#6a3850',
+        leafLight: '#cfa3b3',
+        leafMid: '#a76880',
+        leafDark: '#6f3b52',
+        berryGold: '#c8ad72',
+        stem: '#7e5566',
+        qrFinder: '#6a3850',
+        qrData: '#8d5b71',
+        heart: '#a76880',
+        script: '#6a3850',
+        hairline: '#c49fae'
+      },
+      wine: {
+        bgTop: '#4c142d',
+        bgMid: '#3c0f24',
+        bgBot: '#2d0a1a',
+        wash: 'rgba(223, 184, 111, 0.11)',
+        washDeep: 'rgba(255, 238, 200, 0.06)',
+        wireLine: '#d8b671',
+        title: '#f2dfb3',
+        kicker: '#d7be86',
+        text: '#eddcc0',
+        muted: '#cfb994',
+        guestText: '#fff3d6',
+        leafLight: '#9cb08f',
+        leafMid: '#c6a45b',
+        leafDark: '#e4c77f',
+        berryGold: '#e9cc84',
+        stem: '#c9a65d',
+        qrFinder: '#f2dfb3',
+        qrData: '#dcc080',
+        heart: '#e4c77f',
+        script: '#f4e3bd',
+        hairline: '#b89755'
+      }
+    };
+
+    const CARD_COPY = {
+      en: {
+        kicker: 'THE WEDDING OF',
+        andWord: 'AND',
+        scanTitle: 'SCAN FOR MORE DETAILS',
+        defaultPrefix: 'Specially Invited',
+        defaultFooter: "We can't wait to celebrate with you!",
+        fontSerif: "'Cormorant Garamond', Georgia, serif",
+        fontScript: "'Alex Brush', 'Cormorant Garamond', cursive",
+        fontSans: "Arial, sans-serif",
+        waMessage: (name, url) => `Dear ${name},\n\nWith love and joy, we invite you to celebrate the wedding of Priyank & Amita! 💐\n\nTap your personal invitation link here:\n${url}\n\nWe can't wait to celebrate with you! ♥`
+      },
+      ml: {
+        kicker: 'വിവാഹ ക്ഷണക്കത്ത്',
+        andWord: '&',
+        scanTitle: 'കൂടുതൽ വിവരങ്ങൾക്കായി QR സ്കാൻ ചെയ്യൂ',
+        defaultPrefix: 'പ്രത്യേക ക്ഷണം',
+        defaultFooter: 'നിങ്ങളുടെ സാന്നിധ്യം പ്രതീക്ഷിക്കുന്നു!',
+        fontSerif: "'Noto Serif Malayalam', Georgia, serif",
+        fontScript: "'Noto Serif Malayalam', Georgia, serif",
+        fontSans: "'Noto Serif Malayalam', Arial, sans-serif",
+        waMessage: (name, url) => `പ്രിയപ്പെട്ട ${name},\n\nസ്നേഹത്തോടും സന്തോഷത്തോടും കൂടി പ്രിയങ്കിന്റെയും അമിതയുടെയും വിവാഹത്തിൽ പങ്കുചേരാൻ ക്ഷണിക്കുന്നു! 💐\n\nനിങ്ങളുടെ പ്രത്യേക ക്ഷണക്കത്ത് ഇവിടെ തുറക്കാം:\n${url}\n\nനിങ്ങളുടെ സാന്നിധ്യം പ്രതീക്ഷിക്കുന്നു! ♥`
+      }
+    };
+
+    let selectedTheme = 'olive';
+    let generatedCards = []; // { name, fileName, url, canvas, dataUrl }
+
+    // Restore saved base URL if present
+    try {
+      const savedUrl = localStorage.getItem('pa_qr_base_url');
+      if (savedUrl) $('baseUrl').value = savedUrl;
+    } catch (_) { }
+
+    // Update default greeting/footer when switching card language
+    $('cardLang').addEventListener('change', () => {
+      const lang = $('cardLang').value;
+      const other = lang === 'ml' ? 'en' : 'ml';
+      if ($('greetPrefix').value === CARD_COPY[other].defaultPrefix || !$('greetPrefix').value.trim()) {
+        $('greetPrefix').value = CARD_COPY[lang].defaultPrefix;
+      }
+      if ($('rsvpNote').value === CARD_COPY[other].defaultFooter || !$('rsvpNote').value.trim()) {
+        $('rsvpNote').value = CARD_COPY[lang].defaultFooter;
+      }
+    });
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedTheme = btn.dataset.theme;
+        document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    function safeBase(raw) {
+      let u;
+      try {
+        u = new URL(raw.trim());
+      } catch (_) {
+        throw new Error('Please enter a valid public URL including https://');
+      }
+      if (!['http:', 'https:'].includes(u.protocol)) {
+        throw new Error('Please use a website URL beginning with http:// or https://');
+      }
+      u.hash = '';
+      u.search = '';
+      return u.href;
+    }
+
+    function safeFileName(name) {
+      const clean = (name || 'guest')
+        .normalize('NFKD')
+        .replace(/[^\p{L}\p{N}_-]+/gu, '_')
+        .replace(/^_+|_+$/g, '')
+        .slice(0, 60);
+      return (clean || 'guest') + '-wedding-card.png';
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // Draw spaced uppercase text cleanly on Canvas (works identically in all browsers)
+    function fillSpacedText(ctx, text, cx, y, spacing) {
+      const chars = Array.from(String(text || ''));
+      if (!chars.length) return;
+      const widths = chars.map(ch => ctx.measureText(ch).width);
+      const total = widths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
+      let x = cx - total / 2;
+      const prevAlign = ctx.textAlign;
+      ctx.textAlign = 'left';
+      chars.forEach((ch, i) => {
+        ctx.fillText(ch, x, y);
+        x += widths[i] + spacing;
+      });
+      ctx.textAlign = prevAlign;
+    }
+
+    function safeRoundShape(ctx, x, y, w, h, radii) {
+      if (typeof ctx.roundRect === 'function') {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, radii);
+      } else {
+        roundRect(ctx, x, y, w, h, Array.isArray(radii) ? radii[0] : radii);
+      }
+    }
+
+    // Soft organic watercolor wash blob (like Image 2)
+    function drawWatercolorWash(ctx, x, y, rx, ry, rot, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(rx, 0);
+      for (let i = 1; i <= 14; i++) {
+        const a = (i / 14) * Math.PI * 2;
+        const wob = 1 + 0.14 * Math.sin(i * 2.3) + 0.08 * Math.cos(i * 3.7);
+        ctx.lineTo(Math.cos(a) * rx * wob, Math.sin(a) * ry * wob);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Tapered botanical leaf with subtle center vein
+    function drawLeaf(ctx, x, y, rot, len, wid, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(len * 0.25, -wid, len * 0.72, -wid * 0.85, len, 0);
+      ctx.bezierCurveTo(len * 0.72, wid * 0.85, len * 0.25, wid, 0, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = '#ffffff';
+      ctx.globalAlpha = alpha * 0.35;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(len * 0.08, 0);
+      ctx.quadraticCurveTo(len * 0.5, -wid * 0.08, len * 0.9, 0);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Tiny delicate olive leaf sprig (for under P | A monogram)
+    function drawMiniSprig(ctx, cx, cy, scale, color) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = 'round';
+
+      ctx.beginPath();
+      ctx.moveTo(-48, 8);
+      ctx.quadraticCurveTo(0, -6, 48, -10);
+      ctx.stroke();
+
+      const pairs = [[-32, 3, -0.55], [-14, -2, -0.45], [6, -5, -0.4], [26, -8, -0.35]];
+      pairs.forEach(([lx, ly, rot]) => {
+        [-1, 1].forEach(dir => {
+          ctx.save();
+          ctx.translate(lx, ly);
+          ctx.rotate(rot + dir * 0.65);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(9, dir * -6, 18, 0);
+          ctx.quadraticCurveTo(9, dir * 6, 0, 0);
+          ctx.stroke();
+          ctx.restore();
+        });
+      });
+      ctx.restore();
+    }
+
+    // Draw airy corner botanical artwork matching the reference cards
+    function drawStationeryBotanicals(ctx, W, H, t) {
+      // Soft watercolor corner washes
+      drawWatercolorWash(ctx, 90, 90, 270, 200, -0.4, t.wash);
+      drawWatercolorWash(ctx, 160, 40, 180, 120, 0.25, t.washDeep);
+      drawWatercolorWash(ctx, W - 70, H - 80, 310, 220, -0.3, t.wash);
+      drawWatercolorWash(ctx, W - 180, H - 30, 190, 120, 0.3, t.washDeep);
+
+      // Subtle sunlit diagonal shadow bands
+      ctx.save();
+      const sGrad = ctx.createLinearGradient(0, 0, W, H * 0.9);
+      sGrad.addColorStop(0, 'rgba(255,255,255,0.22)');
+      sGrad.addColorStop(0.28, 'rgba(80,92,70,0.03)');
+      sGrad.addColorStop(0.55, 'rgba(255,255,255,0.18)');
+      sGrad.addColorStop(0.82, 'rgba(80,92,70,0.04)');
+      sGrad.addColorStop(1, 'rgba(255,255,255,0.14)');
+      ctx.fillStyle = sGrad;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+
+      // Top-left delicate curved line-art strokes
+      ctx.save();
+      ctx.strokeStyle = t.wireLine;
+      ctx.globalAlpha = 0.72;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(22, 0);
+      ctx.bezierCurveTo(108, 120, 92, 238, 0, 340);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(220, 0);
+      ctx.bezierCurveTo(192, 130, 74, 152, 0, 265);
+      ctx.stroke();
+      ctx.restore();
+
+      // Top-right graceful olive branch sweeping inward
+      ctx.save();
+      ctx.strokeStyle = t.stem;
+      ctx.lineWidth = 2.4;
+      ctx.globalAlpha = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(W + 10, 240);
+      ctx.quadraticCurveTo(W - 95, 115, W - 210, 26);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(W - 60, 148);
+      ctx.quadraticCurveTo(W - 125, 136, W - 180, 96);
+      ctx.stroke();
+      ctx.restore();
+
+      drawLeaf(ctx, W - 10, 200, -2.15, 118, 28, t.leafDark, 0.9);
+      drawLeaf(ctx, W - 12, 158, -1.9, 108, 24, t.leafMid, 0.78);
+      drawLeaf(ctx, W - 82, 118, -2.55, 112, 25, t.leafMid, 0.8);
+      drawLeaf(ctx, W - 122, 82, -2.75, 104, 22, t.leafLight, 0.84);
+      drawLeaf(ctx, W - 165, 58, -3.05, 86, 18, t.leafLight, 0.78);
+      drawLeaf(ctx, W - 52, 228, -2.65, 92, 21, t.leafLight, 0.75);
+
+      // Gold olive berries near top-right branch
+      ctx.save();
+      ctx.fillStyle = t.berryGold;
+      [[W - 42, 232, 7], [W - 62, 246, 5.5], [W - 36, 258, 5], [W - 76, 228, 4.5], [W - 148, 124, 5]].forEach(([bx, by, br]) => {
+        ctx.globalAlpha = 0.88;
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+
+      // Bottom-left lush airy botanical stem rising upward
+      ctx.save();
+      ctx.strokeStyle = t.stem;
+      ctx.lineWidth = 2.4;
+      ctx.globalAlpha = 0.78;
+      ctx.beginPath();
+      ctx.moveTo(4, H + 8);
+      ctx.quadraticCurveTo(38, H - 175, 14, H - 350);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(22, H - 108);
+      ctx.quadraticCurveTo(106, H - 180, 174, H - 252);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(32, H - 40);
+      ctx.quadraticCurveTo(152, H - 80, 260, H - 96);
+      ctx.stroke();
+      ctx.restore();
+
+      drawLeaf(ctx, 18, H - 235, -1.7, 108, 22, t.leafMid, 0.8);
+      drawLeaf(ctx, 22, H - 175, -1.15, 114, 24, t.leafLight, 0.82);
+      drawLeaf(ctx, 14, H - 110, -0.58, 112, 24, t.leafDark, 0.86);
+      drawLeaf(ctx, 88, H - 165, -0.82, 106, 22, t.leafLight, 0.82);
+      drawLeaf(ctx, 112, H - 122, -0.45, 96, 20, t.leafMid, 0.8);
+      drawLeaf(ctx, 148, H - 68, -0.15, 116, 23, t.leafDark, 0.9);
+      drawLeaf(ctx, 76, H - 56, -0.95, 98, 21, t.leafLight, 0.78);
+      drawLeaf(ctx, 36, H - 295, -1.25, 84, 18, t.leafDark, 0.72);
+
+      // Gold berries tucked in bottom-left
+      ctx.save();
+      ctx.fillStyle = t.berryGold;
+      [[84, H - 228, 7], [102, H - 208, 6], [76, H - 196, 5], [122, H - 226, 4.5], [156, H - 148, 5.5], [62, H - 270, 4]].forEach(([bx, by, br]) => {
+        ctx.globalAlpha = 0.86;
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+
+      // Bottom-right delicate curved wire stroke + painterly olive leaves
+      ctx.save();
+      ctx.strokeStyle = t.wireLine;
+      ctx.globalAlpha = 0.65;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(W, H - 430);
+      ctx.bezierCurveTo(W - 95, H - 360, W - 110, H - 190, W, H - 92);
+      ctx.stroke();
+
+      ctx.strokeStyle = t.stem;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(W - 6, H + 8);
+      ctx.quadraticCurveTo(W - 22, H - 150, W - 102, H - 260);
+      ctx.stroke();
+      ctx.restore();
+
+      drawLeaf(ctx, W - 22, H - 112, -2.05, 165, 42, t.leafDark, 0.88);
+      drawLeaf(ctx, W - 82, H - 56, -2.8, 168, 46, t.leafLight, 0.76);
+      drawLeaf(ctx, W - 44, H - 165, -2.45, 96, 20, t.leafMid, 0.72);
+
+      // Gold accent berries bottom-right
+      ctx.save();
+      ctx.fillStyle = t.berryGold;
+      [[W - 154, H - 162, 7.5], [W - 178, H - 146, 5.5], [W - 140, H - 138, 5], [W - 168, H - 178, 4.5]].forEach(([bx, by, br]) => {
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+
+      // Tiny watercolor splatter specks
+      ctx.save();
+      ctx.fillStyle = t.leafMid;
+      [[192, 134, 2.5], [228, 162, 1.8], [164, 188, 2.2], [W - 222, H - 194, 2.6], [W - 260, H - 160, 1.8], [W - 195, H - 242, 2.1]].forEach(([sx, sy, sr]) => {
+        ctx.globalAlpha = 0.35;
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    // Draw a crisp, borderless, dual-tone botanical QR code straight on the paper
+    function drawMinimalStyledQR(ctx, qrSource, x, y, size, finderColor, dataColor) {
+      let qrCanvas = qrSource;
+      if (qrSource.tagName !== 'CANVAS') {
+        qrCanvas = document.createElement('canvas');
+        qrCanvas.width = qrSource.naturalWidth || 480;
+        qrCanvas.height = qrSource.naturalHeight || 480;
+        qrCanvas.getContext('2d').drawImage(qrSource, 0, 0, qrCanvas.width, qrCanvas.height);
+      }
+      const srcCtx = qrCanvas.getContext('2d');
+      const w = qrCanvas.width;
+      const h = qrCanvas.height;
+      const img = srcCtx.getImageData(0, 0, w, h).data;
+
+      const isDark = (px, py) => {
+        const idx = (py * w + px) * 4;
+        return (img[idx] + img[idx + 1] + img[idx + 2]) < 380;
+      };
+
+      let minX = w, minY = h, maxX = 0, maxY = 0;
+      for (let py = 0; py < h; py++) {
+        for (let px = 0; px < w; px++) {
+          if (isDark(px, py)) {
+            if (px < minX) minX = px;
+            if (py < minY) minY = py;
+            if (px > maxX) maxX = px;
+            if (py > maxY) maxY = py;
+          }
+        }
+      }
+      if (minX >= maxX) {
+        ctx.drawImage(qrCanvas, x, y, size, size);
+        return;
+      }
+
+      let finderEnd = minX;
+      while (finderEnd < maxX && isDark(finderEnd, minY)) finderEnd++;
+      const finderPx = finderEnd - minX;
+      const modulePx = finderPx / 7;
+      const rawCount = (maxX - minX + 1) / modulePx;
+      const moduleCount = Math.round((rawCount - 17) / 4) * 4 + 17;
+      if (!Number.isFinite(modulePx) || modulePx < 2 || moduleCount < 21 || moduleCount > 177) {
+        ctx.drawImage(qrCanvas, x, y, size, size);
+        return;
+      }
+      const cell = size / moduleCount;
+
+      const inFinder = (r, c) =>
+        (r < 7 && c < 7) ||
+        (r < 7 && c >= moduleCount - 7) ||
+        (r >= moduleCount - 7 && c < 7);
+
+      // Data modules as crisp rounded dots in warm antique olive
+      ctx.save();
+      ctx.fillStyle = dataColor;
+      for (let r = 0; r < moduleCount; r++) {
+        for (let c = 0; c < moduleCount; c++) {
+          if (inFinder(r, c)) continue;
+          const sx = Math.min(w - 1, Math.round(minX + (c + 0.5) * modulePx));
+          const sy = Math.min(h - 1, Math.round(minY + (r + 0.5) * modulePx));
+          if (isDark(sx, sy)) {
+            const cx = x + (c + 0.5) * cell;
+            const cy = y + (r + 0.5) * cell;
+            ctx.beginPath();
+            ctx.arc(cx, cy, cell * 0.43, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.restore();
+
+      // 3 signature rounded-leaf corner finder eyes in rich deep forest olive
+      const drawFinderEye = (r0, c0, cornerRadii) => {
+        const fx = x + c0 * cell;
+        const fy = y + r0 * cell;
+        const fs = 7 * cell;
+
+        ctx.save();
+        ctx.fillStyle = finderColor;
+        safeRoundShape(ctx, fx, fy, fs, fs, cornerRadii.outer);
+        ctx.fill();
+
+        ctx.fillStyle = ctx.__paperColor || '#faf8f2';
+        safeRoundShape(ctx, fx + cell, fy + cell, 5 * cell, 5 * cell, cornerRadii.mid);
+        ctx.fill();
+
+        ctx.fillStyle = finderColor;
+        safeRoundShape(ctx, fx + 2 * cell, fy + 2 * cell, 3 * cell, 3 * cell, cornerRadii.inner);
+        ctx.fill();
+        ctx.restore();
+      };
+
+      const big = cell * 2.2;
+      const sm = cell * 0.6;
+      const mBig = cell * 1.6;
+      const mSm = cell * 0.45;
+      const iBig = cell * 1.1;
+      const iSm = cell * 0.3;
+
+      drawFinderEye(0, 0, {
+        outer: [big, big, sm, big],
+        mid: [mBig, mBig, mSm, mBig],
+        inner: [iBig, iBig, iSm, iBig]
+      });
+      drawFinderEye(0, moduleCount - 7, {
+        outer: [big, big, big, sm],
+        mid: [mBig, mBig, mBig, mSm],
+        inner: [iBig, iBig, iBig, iSm]
+      });
+      drawFinderEye(moduleCount - 7, 0, {
+        outer: [big, sm, big, big],
+        mid: [mBig, mSm, mBig, mBig],
+        inner: [iBig, iSm, iBig, iBig]
+      });
+    }
+
+    function wrapText(ctx, text, maxWidth) {
+      const words = String(text || '').split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = '';
+      words.forEach(word => {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      });
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function fitFontSize(ctx, text, maxWidth, startSize, minSize, fontBuilder) {
+      let size = startSize;
+      while (size > minSize) {
+        ctx.font = fontBuilder(size);
+        if (ctx.measureText(text).width <= maxWidth) return size;
+        size -= 2;
+      }
+      ctx.font = fontBuilder(minSize);
+      return minSize;
+    }
+
+    function generateQrCanvas(url, colorDark) {
+      return new Promise((resolve, reject) => {
+        const scratch = $('qrScratch');
+        scratch.replaceChildren();
+        const holder = document.createElement('div');
+        scratch.appendChild(holder);
+        try {
+          new QRCode(holder, {
+            text: url,
+            width: 480,
+            height: 480,
+            colorDark: colorDark || '#24151b',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+          });
+        } catch (e) {
+          reject(e);
+          return;
+        }
+        // qrcodejs renders canvas immediately in modern browsers, or img shortly after
+        window.setTimeout(() => {
+          const qrCanvas = holder.querySelector('canvas');
+          if (qrCanvas) {
+            resolve(qrCanvas);
+            return;
+          }
+          const qrImg = holder.querySelector('img');
+          if (qrImg && qrImg.complete && qrImg.naturalWidth > 0) {
+            resolve(qrImg);
+            return;
+          }
+          if (qrImg) {
+            qrImg.onload = () => resolve(qrImg);
+            qrImg.onerror = () => reject(new Error('QR image failed to render'));
+            return;
+          }
+          reject(new Error('QR code did not render'));
+        }, 30);
+      });
+    }
+
+    async function drawWeddingCard(opts) {
+      const { name, url, lang, themeKey, greetPrefix, footerNote } = opts;
+      const t = THEMES[themeKey] || THEMES.olive;
+      const c = CARD_COPY[lang] || CARD_COPY.en;
+
+      const W = 1080;
+      const H = 1500;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      ctx.__paperColor = t.bgMid;
+
+      // 1. Clean warm ivory paper background
+      const grad = ctx.createRadialGradient(W * 0.48, H * 0.35, 80, W / 2, H / 2, H * 0.82);
+      grad.addColorStop(0, t.bgTop);
+      grad.addColorStop(0.55, t.bgMid);
+      grad.addColorStop(1, t.bgBot);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Watercolor washes, sunlit sheen, wire strokes & botanical olive leaves
+      drawStationeryBotanicals(ctx, W, H, t);
+
+      // 3. Top monogram: P | A with delicate sprig underneath
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = t.title;
+      ctx.font = `500 38px 'Cormorant Garamond', Georgia, serif`;
+      ctx.fillText('P', W / 2 - 28, 134);
+      ctx.fillText('A', W / 2 + 28, 134);
+      ctx.save();
+      ctx.strokeStyle = t.hairline;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(W / 2, 114);
+      ctx.lineTo(W / 2, 152);
+      ctx.stroke();
+      ctx.restore();
+      drawMiniSprig(ctx, W / 2, 174, 0.95, t.stem);
+
+      // 4. Airy spaced kicker: THE WEDDING OF
+      ctx.fillStyle = t.kicker;
+      if (lang === 'ml') {
+        ctx.font = `600 22px ${c.fontSans}`;
+        ctx.fillText(c.kicker, W / 2, 244);
+      } else {
+        ctx.font = `500 20px 'Cormorant Garamond', Georgia, serif`;
+        fillSpacedText(ctx, c.kicker, W / 2, 244, 10);
+      }
+
+      // 5. Stacked minimalist couple names (PRIYANK / AND / AMITA)
+      ctx.fillStyle = t.title;
+      if (lang === 'ml') {
+        ctx.font = `700 66px ${c.fontSerif}`;
+        ctx.fillText('പ്രിയങ്ക്', W / 2, 360);
+        ctx.fillStyle = t.kicker;
+        ctx.font = `600 34px ${c.fontSerif}`;
+        ctx.fillText('&', W / 2, 434);
+        ctx.fillStyle = t.title;
+        ctx.font = `700 66px ${c.fontSerif}`;
+        ctx.fillText('അമിത', W / 2, 508);
+      } else {
+        ctx.font = `500 84px 'Cormorant Garamond', Georgia, serif`;
+        fillSpacedText(ctx, 'PRIYANK', W / 2, 368, 22);
+        ctx.fillStyle = t.kicker;
+        ctx.font = `500 28px 'Cormorant Garamond', Georgia, serif`;
+        fillSpacedText(ctx, c.andWord, W / 2, 444, 10);
+        ctx.fillStyle = t.title;
+        ctx.font = `500 84px 'Cormorant Garamond', Georgia, serif`;
+        fillSpacedText(ctx, 'AMITA', W / 2, 524, 24);
+      }
+
+      // 6. Clean, borderless, botanical-styled olive QR code straight on the paper
+      const qrSize = 350;
+      const qrX = (W - qrSize) / 2;
+      const qrY = 626;
+      const qrRaw = await generateQrCanvas(url, '#111111');
+      drawMinimalStyledQR(ctx, qrRaw, qrX, qrY, qrSize, t.qrFinder, t.qrData);
+
+      // 7. Minimum text below QR: Scan prompt + tiny hairline + small guest name
+      ctx.fillStyle = t.kicker;
+      if (lang === 'ml') {
+        ctx.font = `600 22px ${c.fontSans}`;
+        ctx.fillText(c.scanTitle, W / 2, 1042);
+      } else {
+        ctx.font = `600 18px 'Cormorant Garamond', Georgia, serif`;
+        fillSpacedText(ctx, c.scanTitle, W / 2, 1042, 6.5);
+      }
+
+      // Subtle hairline divider
+      ctx.save();
+      ctx.strokeStyle = t.hairline;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 58, 1084);
+      ctx.lineTo(W / 2 + 58, 1084);
+      ctx.stroke();
+      ctx.restore();
+
+      // Small, understated personalized guest name (NO box, NO border!)
+      const prefixText = (greetPrefix || '').trim();
+      if (prefixText) {
+        ctx.fillStyle = t.muted;
+        if (lang === 'ml') {
+          ctx.font = `400 18px ${c.fontSans}`;
+          ctx.fillText(prefixText, W / 2, 1126);
+        } else {
+          ctx.font = `500 15px 'Cormorant Garamond', Georgia, serif`;
+          fillSpacedText(ctx, prefixText.toUpperCase(), W / 2, 1126, 4.5);
+        }
+      }
+
+      ctx.fillStyle = t.guestText;
+      const guestY = prefixText ? 1168 : 1144;
+      const maxNameW = 680;
+      const guestFontBuilder = size => lang === 'ml'
+        ? `600 ${size}px 'Noto Serif Malayalam', Georgia, serif`
+        : `600 ${size}px 'Cormorant Garamond', Georgia, serif`;
+      const nameSize = fitFontSize(ctx, name, maxNameW, lang === 'ml' ? 28 : 34, 20, guestFontBuilder);
+      ctx.font = guestFontBuilder(nameSize);
+      const nameLines = wrapText(ctx, name, maxNameW);
+      if (nameLines.length > 1) {
+        const lineH = nameSize * 1.2;
+        ctx.fillText(nameLines[0], W / 2, guestY - lineH / 2 + 4);
+        ctx.fillText(nameLines.slice(1).join(' '), W / 2, guestY + lineH / 2 + 4);
+      } else {
+        ctx.fillText(name, W / 2, guestY);
+      }
+
+      // 8. Tiny heart + delicate handwritten closing script
+      const foot = (footerNote || '').trim();
+      if (foot) {
+        ctx.fillStyle = t.heart;
+        ctx.font = `400 26px Georgia, serif`;
+        ctx.fillText('♥', W / 2, 1234);
+
+        ctx.fillStyle = t.script;
+        if (lang === 'ml') {
+          ctx.font = `400 26px ${c.fontScript}`;
+          ctx.fillText(foot, W / 2, 1296);
+        } else {
+          const scriptFontBuilder = size => `400 ${size}px 'Alex Brush', 'Cormorant Garamond', cursive`;
+          const sSize = fitFontSize(ctx, foot, 660, 56, 32, scriptFontBuilder);
+          ctx.font = scriptFontBuilder(sSize);
+          ctx.fillText(foot, W / 2, 1298);
+        }
+      }
+
+      return canvas;
+    }
+
+    function downloadDataUrl(dataUrl, fileName) {
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    async function shareCard(item) {
+      if (!navigator.share) {
+        downloadDataUrl(item.dataUrl, item.fileName);
+        return;
+      }
+      try {
+        const blob = await new Promise(res => item.canvas.toBlob(res, 'image/png'));
+        const file = new File([blob], item.fileName, { type: 'image/png' });
+        const lang = $('cardLang').value;
+        const text = CARD_COPY[lang].waMessage(item.name, item.url);
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: `Wedding Invitation — ${item.name}`, text, files: [file] });
+        } else {
+          await navigator.share({ title: `Wedding Invitation — ${item.name}`, text, url: item.url });
+        }
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          downloadDataUrl(item.dataUrl, item.fileName);
+        }
+      }
+    }
+
+    $('generate').addEventListener('click', async () => {
+      const results = $('results');
+      results.replaceChildren();
+      generatedCards = [];
+      $('downloadZip').disabled = true;
+      $('print').disabled = true;
+      $('resultsHead').classList.remove('show');
+      $('status').textContent = '';
+
+      if (!window.QRCode) {
+        $('status').textContent = 'QR library did not load. Please check your internet connection and refresh.';
+        return;
+      }
+
+      let base;
+      try {
+        base = safeBase($('baseUrl').value);
+      } catch (e) {
+        $('status').textContent = e.message;
+        return;
+      }
+
+      try {
+        localStorage.setItem('pa_qr_base_url', base);
+      } catch (_) { }
+
+      const rawNames = $('names').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      if (!rawNames.length) {
+        $('status').textContent = 'Please enter at least one guest name.';
+        return;
+      }
+      if (rawNames.length > 300) {
+        $('status').textContent = 'Please generate up to 300 cards at a time for smooth browser performance.';
+        return;
+      }
+
+      const uniqueNames = [...new Set(rawNames)];
+      const lang = $('cardLang').value;
+      const greetPrefix = $('greetPrefix').value;
+      const footerNote = $('rsvpNote').value;
+
+      $('generate').disabled = true;
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (_) { }
+      }
+
+      for (let i = 0; i < uniqueNames.length; i++) {
+        const name = uniqueNames[i];
+        $('status').textContent = `Creating card ${i + 1} of ${uniqueNames.length} — ${name}…`;
+
+        const inviteUrl = new URL(base);
+        inviteUrl.searchParams.set('guest', name);
+        if (lang === 'ml') inviteUrl.searchParams.set('lang', 'ml');
+
+        let canvas;
+        try {
+          canvas = await drawWeddingCard({
+            name,
+            url: inviteUrl.href,
+            lang,
+            themeKey: selectedTheme,
+            greetPrefix,
+            footerNote
+          });
+        } catch (err) {
+          console.error(err);
+          $('status').textContent = `Could not generate card for "${name}". Please try again.`;
+          $('generate').disabled = false;
+          return;
+        }
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const fileName = safeFileName(name);
+        const item = { name, fileName, url: inviteUrl.href, canvas, dataUrl };
+        generatedCards.push(item);
+
+        // Build card item DOM safely
+        const wrap = document.createElement('article');
+        wrap.className = 'card-item';
+
+        const img = document.createElement('img');
+        img.className = 'card-preview';
+        img.src = dataUrl;
+        img.alt = `Wedding invitation card with QR code for ${name}`;
+
+        const meta = document.createElement('div');
+        meta.className = 'card-meta';
+        const strong = document.createElement('strong');
+        strong.textContent = name;
+        const small = document.createElement('span');
+        small.textContent = inviteUrl.href;
+        meta.append(strong, small);
+
+        const acts = document.createElement('div');
+        acts.className = 'card-actions';
+
+        const dlBtn = document.createElement('button');
+        dlBtn.type = 'button';
+        dlBtn.className = 'act-primary';
+        dlBtn.textContent = '⬇ Download Card PNG';
+        dlBtn.addEventListener('click', () => downloadDataUrl(item.dataUrl, item.fileName));
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.textContent = '📋 Copy Link';
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(item.url);
+            copyBtn.textContent = '✓ Copied!';
+            window.setTimeout(() => { copyBtn.textContent = '📋 Copy Link'; }, 1600);
+          } catch (_) {
+            prompt('Copy this guest invitation link:', item.url);
+          }
+        });
+
+        const waLink = document.createElement('a');
+        waLink.className = 'act-wa';
+        waLink.target = '_blank';
+        waLink.rel = 'noopener noreferrer';
+        waLink.textContent = '💬 WhatsApp';
+        waLink.href = `https://wa.me/?text=${encodeURIComponent(CARD_COPY[lang].waMessage(name, item.url))}`;
+
+        const shareBtn = document.createElement('button');
+        shareBtn.type = 'button';
+        shareBtn.textContent = '📤 Share Card';
+        shareBtn.style.gridColumn = '1 / -1';
+        shareBtn.addEventListener('click', () => shareCard(item));
+
+        acts.append(dlBtn, copyBtn, waLink);
+        if (navigator.share) acts.append(shareBtn);
+
+        wrap.append(img, meta, acts);
+        results.appendChild(wrap);
+      }
+
+      $('generate').disabled = false;
+      $('downloadZip').disabled = false;
+      $('print').disabled = false;
+      $('resultsHead').classList.add('show');
+      $('resultsTitle').textContent = `${generatedCards.length} Wedding Card${generatedCards.length === 1 ? '' : 's'} Ready`;
+      const dupesRemoved = rawNames.length - uniqueNames.length;
+      $('status').textContent = dupesRemoved > 0
+        ? `Generated ${generatedCards.length} personalized card${generatedCards.length === 1 ? '' : 's'} (${dupesRemoved} duplicate name${dupesRemoved === 1 ? '' : 's'} skipped).`
+        : `Generated ${generatedCards.length} personalized card${generatedCards.length === 1 ? '' : 's'}. Ready to download, print, or share!`;
+    });
+
+    $('downloadZip').addEventListener('click', async () => {
+      if (!generatedCards.length) return;
+      const btn = $('downloadZip');
+      btn.disabled = true;
+
+      if (window.JSZip) {
+        try {
+          $('status').textContent = 'Packing all wedding cards into a ZIP file…';
+          const zip = new JSZip();
+          const folder = zip.folder('Priyank-Amita-Wedding-Cards');
+          for (const item of generatedCards) {
+            const base64 = item.dataUrl.split(',')[1];
+            folder.file(item.fileName, base64, { base64: true });
+          }
+          const blob = await zip.generateAsync({ type: 'blob' });
+          const zipUrl = URL.createObjectURL(blob);
+          downloadDataUrl(zipUrl, 'Priyank-Amita-Wedding-Cards.zip');
+          window.setTimeout(() => URL.revokeObjectURL(zipUrl), 3000);
+          $('status').textContent = `Downloaded ZIP with ${generatedCards.length} wedding card${generatedCards.length === 1 ? '' : 's'}.`;
+          btn.disabled = false;
+          return;
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      // Fallback if JSZip CDN is unavailable
+      $('status').textContent = 'Downloading cards one by one…';
+      for (let i = 0; i < generatedCards.length; i++) {
+        downloadDataUrl(generatedCards[i].dataUrl, generatedCards[i].fileName);
+        await new Promise(r => window.setTimeout(r, 250));
+      }
+      $('status').textContent = `Finished downloading ${generatedCards.length} card${generatedCards.length === 1 ? '' : 's'}.`;
+      btn.disabled = false;
+    });
+
+    $('print').addEventListener('click', () => {
+      if (!generatedCards.length) return;
+      window.print();
+    });
+
+    $('clear').addEventListener('click', () => {
+      $('names').value = '';
+      $('results').replaceChildren();
+      $('resultsHead').classList.remove('show');
+      $('downloadZip').disabled = true;
+      $('print').disabled = true;
+      $('status').textContent = '';
+      generatedCards = [];
+    });
+  </script>
+</body>
+
+</html>
