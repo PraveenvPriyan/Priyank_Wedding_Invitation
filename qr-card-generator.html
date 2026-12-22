@@ -484,6 +484,16 @@
           </div>
 
           <div style="margin-top:12px">
+            <label class="lbl" for="inviteType">Link Invitation Type (Not Printed on Card)</label>
+            <select id="inviteType">
+              <option value="both">Marriage &amp; Reception Invitation</option>
+              <option value="wedding">Marriage Invitation Only</option>
+              <option value="reception">Reception Only Invitation</option>
+            </select>
+            <div class="hint">Only changes the generated QR link &amp; first welcome popup on the website — the card image stays minimal.</div>
+          </div>
+
+          <div style="margin-top:12px">
             <label class="lbl" for="rsvpNote">Bottom Note (Optional)</label>
             <input id="rsvpNote" type="text" placeholder="We can't wait to celebrate with you!" value="We can't wait to celebrate with you!">
           </div>
@@ -652,9 +662,16 @@
         fontSerif: "'Cormorant Garamond', Georgia, serif",
         fontScript: "'Alex Brush', 'Cormorant Garamond', cursive",
         fontSans: "Arial, sans-serif",
-        waMessage: (name, url) => name
-          ? `Dear ${name},\n\nWith love and joy, we invite you to celebrate the wedding of Priyank & Amitha! 💐\n\nTap your personal invitation link here:\n${url}\n\nWe can't wait to celebrate with you! ♥`
-          : `With love and joy, we invite you to celebrate the wedding of Priyank & Amitha! 💐\n\nTap the invitation link here:\n${url}\n\nWe can't wait to celebrate with you! ♥`
+        waMessage: (name, url, inviteType) => {
+          const eventTxt = inviteType === 'wedding'
+            ? 'the wedding ceremony of Priyank & Amitha'
+            : inviteType === 'reception'
+              ? 'the wedding reception of Priyank & Amitha'
+              : 'the wedding & reception of Priyank & Amitha';
+          return name
+            ? `Dear ${name},\n\nWith love and joy, we invite you to celebrate ${eventTxt}! 💐\n\nTap your personal invitation link here:\n${url}\n\nWe can't wait to celebrate with you! ♥`
+            : `With love and joy, we invite you to celebrate ${eventTxt}! 💐\n\nTap the invitation link here:\n${url}\n\nWe can't wait to celebrate with you! ♥`;
+        }
       },
       ml: {
         kicker: 'വിവാഹ ക്ഷണക്കത്ത്',
@@ -665,9 +682,16 @@
         fontSerif: "'Noto Serif Malayalam', Georgia, serif",
         fontScript: "'Noto Serif Malayalam', Georgia, serif",
         fontSans: "'Noto Serif Malayalam', Arial, sans-serif",
-        waMessage: (name, url) => name
-          ? `പ്രിയപ്പെട്ട ${name},\n\nസ്നേഹത്തോടും സന്തോഷത്തോടും കൂടി പ്രിയാങ്കിന്റെയും അമിതയുടെയും വിവാഹത്തിൽ പങ്കുചേരാൻ ക്ഷണിക്കുന്നു! 💐\n\nനിങ്ങളുടെ പ്രത്യേക ക്ഷണക്കത്ത് ഇവിടെ തുറക്കാം:\n${url}\n\nനിങ്ങളുടെ സാന്നിധ്യം പ്രതീക്ഷിക്കുന്നു! ♥`
-          : `സ്നേഹത്തോടും സന്തോഷത്തോടും കൂടി പ്രിയാങ്കിന്റെയും അമിതയുടെയും വിവാഹത്തിൽ പങ്കുചേരാൻ ക്ഷണിക്കുന്നു! 💐\n\nക്ഷണക്കത്ത് ഇവിടെ തുറക്കാം:\n${url}\n\nനിങ്ങളുടെ സാന്നിധ്യം പ്രതീക്ഷിക്കുന്നു! ♥`
+        waMessage: (name, url, inviteType) => {
+          const eventTxt = inviteType === 'wedding'
+            ? 'പ്രിയാങ്കിന്റെയും അമിതയുടെയും വിവാഹ ചടങ്ങിൽ'
+            : inviteType === 'reception'
+              ? 'പ്രിയാങ്കിന്റെയും അമിതയുടെയും വിവാഹ മംഗളവിരുന്നിൽ'
+              : 'പ്രിയാങ്കിന്റെയും അമിതയുടെയും വിവാഹത്തിലും റിസപ്ഷനിലും';
+          return name
+            ? `പ്രിയപ്പെട്ട ${name},\n\nസ്നേഹത്തോടും സന്തോഷത്തോടും കൂടി ${eventTxt} പങ്കുചേരാൻ ക്ഷണിക്കുന്നു! 💐\n\nനിങ്ങളുടെ പ്രത്യേക ക്ഷണക്കത്ത് ഇവിടെ തുറക്കാം:\n${url}\n\nനിങ്ങളുടെ സാന്നിധ്യം പ്രതീക്ഷിക്കുന്നു! ♥`
+            : `സ്നേഹത്തോടും സന്തോഷത്തോടും കൂടി ${eventTxt} പങ്കുചേരാൻ ക്ഷണിക്കുന്നു! 💐\n\nക്ഷണക്കത്ത് ഇവിടെ തുറക്കാം:\n${url}\n\nനിങ്ങളുടെ സാന്നിധ്യം പ്രതീക്ഷിക്കുന്നു! ♥`;
+        }
       }
     };
 
@@ -1349,7 +1373,7 @@
         const blob = await new Promise(res => item.canvas.toBlob(res, 'image/png'));
         const file = new File([blob], item.fileName, { type: 'image/png' });
         const lang = $('cardLang').value;
-        const text = CARD_COPY[lang].waMessage(item.name, item.url);
+        const text = CARD_COPY[lang].waMessage(item.name, item.url, item.inviteType);
         const titleText = item.name ? `Wedding Invitation — ${item.name}` : 'Wedding Invitation — Priyank & Amitha';
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({ title: titleText, text, files: [file] });
@@ -1362,6 +1386,12 @@
         }
       }
     }
+
+    const INVITE_LABELS = {
+      both: 'Marriage & Reception',
+      wedding: 'Marriage Only',
+      reception: 'Reception Only'
+    };
 
     function appendCardItem(item, lang) {
       const results = $('results');
@@ -1379,9 +1409,15 @@
       meta.className = 'card-meta';
       const strong = document.createElement('strong');
       strong.textContent = item.name || 'General Card (No Name)';
+      const tag = document.createElement('div');
+      tag.style.fontSize = '11px';
+      tag.style.fontWeight = '700';
+      tag.style.color = '#5d7343';
+      tag.style.marginBottom = '2px';
+      tag.textContent = `Link: ${INVITE_LABELS[item.inviteType] || INVITE_LABELS.both}`;
       const small = document.createElement('span');
       small.textContent = item.url;
-      meta.append(strong, small);
+      meta.append(strong, tag, small);
 
       const acts = document.createElement('div');
       acts.className = 'card-actions';
@@ -1410,7 +1446,7 @@
       waLink.target = '_blank';
       waLink.rel = 'noopener noreferrer';
       waLink.textContent = '💬 WhatsApp';
-      waLink.href = `https://wa.me/?text=${encodeURIComponent(CARD_COPY[lang].waMessage(item.name, item.url))}`;
+      waLink.href = `https://wa.me/?text=${encodeURIComponent(CARD_COPY[lang].waMessage(item.name, item.url, item.inviteType))}`;
 
       const shareBtn = document.createElement('button');
       shareBtn.type = 'button';
@@ -1457,10 +1493,15 @@
       } catch (_) { }
 
       const lang = $('cardLang').value;
+      const inviteType = $('inviteType').value;
       const footerNote = $('rsvpNote').value;
 
+      const genUrlObj = new URL(base);
+      if (inviteType !== 'both') genUrlObj.searchParams.set('invite', inviteType);
+      const genUrl = inviteType === 'both' ? base : genUrlObj.href;
+
       setActionButtonsDisabled(true);
-      $('status').textContent = 'Creating general invitation card (no name, clean link)…';
+      $('status').textContent = 'Creating general invitation card (no name)…';
       if (document.fonts && document.fonts.ready) {
         try { await document.fonts.ready; } catch (_) { }
       }
@@ -1469,7 +1510,7 @@
       try {
         canvas = await drawWeddingCard({
           name: '',
-          url: base,
+          url: genUrl,
           lang,
           themeKey: selectedTheme,
           greetPrefix: '',
@@ -1483,8 +1524,11 @@
       }
 
       const dataUrl = canvas.toDataURL('image/png');
-      const fileName = lang === 'ml' ? 'Priyank-Amitha-Wedding-Card-ML.png' : 'Priyank-Amitha-Wedding-Card.png';
-      const item = { name: '', fileName, url: base, canvas, dataUrl };
+      const modeSuffix = inviteType === 'both' ? '' : `-${inviteType}`;
+      const fileName = lang === 'ml'
+        ? `Priyank-Amitha-Wedding-Card${modeSuffix}-ML.png`
+        : `Priyank-Amitha-Wedding-Card${modeSuffix}.png`;
+      const item = { name: '', inviteType, fileName, url: genUrl, canvas, dataUrl };
       generatedCards.push(item);
       appendCardItem(item, lang);
 
@@ -1493,7 +1537,9 @@
       $('print').disabled = false;
       $('resultsHead').classList.add('show');
       $('resultsTitle').textContent = 'General Wedding Card Ready';
-      $('status').textContent = `Generated clean card with no guest name and no query string (${base}).`;
+      $('status').textContent = inviteType === 'both'
+        ? `Generated clean card with no guest name and no query string (${genUrl}).`
+        : `Generated ${INVITE_LABELS[inviteType]} card with no guest name (${genUrl}).`;
     });
 
     $('generate').addEventListener('click', async () => {
@@ -1534,6 +1580,7 @@
 
       const uniqueNames = [...new Set(rawNames)];
       const lang = $('cardLang').value;
+      const inviteType = $('inviteType').value;
       const greetPrefix = $('greetPrefix').value;
       const footerNote = $('rsvpNote').value;
 
@@ -1548,6 +1595,7 @@
 
         const inviteUrl = new URL(base);
         inviteUrl.searchParams.set('guest', name);
+        if (inviteType !== 'both') inviteUrl.searchParams.set('invite', inviteType);
         if (lang === 'ml') inviteUrl.searchParams.set('lang', 'ml');
 
         let canvas;
@@ -1569,7 +1617,7 @@
 
         const dataUrl = canvas.toDataURL('image/png');
         const fileName = safeFileName(name);
-        const item = { name, fileName, url: inviteUrl.href, canvas, dataUrl };
+        const item = { name, inviteType, fileName, url: inviteUrl.href, canvas, dataUrl };
         generatedCards.push(item);
         appendCardItem(item, lang);
       }

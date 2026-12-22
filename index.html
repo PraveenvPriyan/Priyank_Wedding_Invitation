@@ -900,9 +900,16 @@
       en: {
         pageTitle: 'Priyank & Amitha | Digital Wedding Invitation',
         welcomeKicker: 'A special invitation for you',
+        welcomeKickerWedding: 'Marriage invitation only',
+        welcomeKickerReception: 'Reception invitation only',
         welcomePrefix: 'Welcome,',
+        welcomeGenericTitle: 'Welcome!',
         welcomeCopy: 'With love and joy, we invite you to celebrate a beautiful new beginning with us.',
+        welcomeCopyWedding: 'With love and joy, we warmly invite you to grace our wedding ceremony with your blessings.',
+        welcomeCopyReception: 'With love and joy, we warmly invite you to celebrate with us at our wedding reception.',
         welcomeDates: 'Wedding · 24 January 2027<br>Reception · 31 January 2027',
+        welcomeDatesWedding: 'Wedding Ceremony · 24 January 2027<br>11:00 AM to 12:30 PM · Dhanya Auditorium, Aluva',
+        welcomeDatesReception: 'Wedding Reception · 31 January 2027<br>04:00 PM to 07:00 PM · Spicy Kitchen, Thrissur',
         welcomeBtn: 'Open Your Invitation',
         coverKicker: 'A celebration of love',
         coupleInline: 'Priyank <span style="color:var(--gold)">&amp;</span> Amitha',
@@ -928,7 +935,8 @@
         timeTba: 'Time: 11:00 AM to 12:30 PM',
         step2Copy: 'Join us as we begin our forever, surrounded by family, friendship and love.',
         scroll2: 'ONE MORE BEAUTIFUL MOMENT ↓',
-        step3Label: ' The reception',
+        step3Label: 'Step 3 · The reception',
+        step3LabelOnly: 'Step 2 · The reception',
         step3Kicker: 'Celebrate with us',
         step3Title: 'Wedding Reception',
         receptionDate: '31 January 2027',
@@ -948,9 +956,16 @@
       ml: {
         pageTitle: 'പ്രിയാങ്ക് & അമിത | വിവാഹ ക്ഷണക്കത്ത്',
         welcomeKicker: 'നിങ്ങൾക്കായുള്ള ഒരു പ്രത്യേക ക്ഷണം',
+        welcomeKickerWedding: 'വിവാഹ ചടങ്ങിലേക്കുള്ള ക്ഷണം',
+        welcomeKickerReception: 'റിസപ്ഷൻ ക്ഷണം',
         welcomePrefix: 'സ്വാഗതം,',
+        welcomeGenericTitle: 'സ്വാഗതം!',
         welcomeCopy: 'സ്നേഹത്തോടും സന്തോഷത്തോടും കൂടി, ഞങ്ങളുടെ മനോഹരമായ പുതിയ തുടക്കം ആഘോഷിക്കാൻ നിങ്ങളെ ക്ഷണിക്കുന്നു.',
+        welcomeCopyWedding: 'സ്നേഹത്തോടും സന്തോഷത്തോടും കൂടി, ഞങ്ങളുടെ വിവാഹ ചടങ്ങിൽ അനുഗ്രഹമേകാൻ നിങ്ങളെ ക്ഷണിക്കുന്നു.',
+        welcomeCopyReception: 'സ്നേഹത്തോടും സന്തോഷത്തോടും കൂടി, ഞങ്ങളുടെ വിവാഹ മംഗളവിരുന്നിൽ പങ്കുചേരാൻ നിങ്ങളെ ക്ഷണിക്കുന്നു.',
         welcomeDates: 'വിവാഹം · 2027 ജനുവരി 24<br>റിസപ്ഷൻ · 2027 ജനുവരി 31',
+        welcomeDatesWedding: 'വിവാഹം · 2027 ജനുവരി 24<br>11.00 AM to 12.30 PM · ധന്യ ഓഡിറ്റോറിയം, ആലുവ',
+        welcomeDatesReception: 'റിസപ്ഷൻ · 2027 ജനുവരി 31<br>04.00 PM to 07.00 PM · സ്പൈസി കിച്ചൻ, തൃശ്ശൂർ',
         welcomeBtn: 'ക്ഷണക്കത്ത് തുറക്കുക',
         coverKicker: 'സ്നേഹത്തിന്റെ ആഘോഷം',
         coupleInline: 'പ്രിയാങ്ക് <span style="color:var(--gold)">&amp;</span> അമിത',
@@ -976,7 +991,8 @@
         timeTba: 'സമയം: 11.00 AM to 12.30 PM',
         step2Copy: 'കുടുംബത്തിന്റെയും സുഹൃത്തുക്കളുടെയും സ്നേഹത്തിന്റെയും നടുവിൽ ഞങ്ങളുടെ പുതിയ ജീവിതം ആരംഭിക്കുമ്പോൾ നിങ്ങളും കൂടെയുണ്ടാകണം.',
         scroll2: 'ഒരു മനോഹര നിമിഷം കൂടി ↓',
-        step3Label: ' റിസപ്ഷൻ',
+        step3Label: 'റിസപ്ഷൻ',
+        step3LabelOnly: 'റിസപ്ഷൻ',
         step3Kicker: 'ഞങ്ങളോടൊപ്പം ആഘോഷിക്കൂ',
         step3Title: 'വിവാഹ മംഗളവിരുന്ന്',
         receptionDate: '2027 ജനുവരി 31',
@@ -996,7 +1012,41 @@
     };
 
     let currentLang = 'en';
+    let inviteMode = 'both'; // 'both' | 'wedding' | 'reception'
+    let hasGuestName = false;
     let opened = false;
+
+    function applyInviteModeText() {
+      const dict = translations[currentLang];
+      const kickerEl = document.querySelector('#welcomeCard .welcome-kicker');
+      const copyEl = document.querySelector('#welcomeCard p[data-i18n="welcomeCopy"]');
+      const datesEl = document.querySelector('#welcomeCard p[data-i18n-html="welcomeDates"]');
+      const titleEl = document.getElementById('welcomeTitle');
+      const step2Scroll = document.querySelector('#step2 .scrollcue');
+      const step3Label = document.querySelector('#step3 .step');
+
+      if (inviteMode === 'wedding') {
+        if (kickerEl) kickerEl.textContent = dict.welcomeKickerWedding;
+        if (copyEl) copyEl.textContent = dict.welcomeCopyWedding;
+        if (datesEl) datesEl.innerHTML = dict.welcomeDatesWedding;
+        if (step2Scroll) step2Scroll.textContent = dict.scroll3;
+      } else if (inviteMode === 'reception') {
+        if (kickerEl) kickerEl.textContent = dict.welcomeKickerReception;
+        if (copyEl) copyEl.textContent = dict.welcomeCopyReception;
+        if (datesEl) datesEl.innerHTML = dict.welcomeDatesReception;
+        if (step3Label) step3Label.textContent = dict.step3LabelOnly;
+      } else {
+        if (kickerEl) kickerEl.textContent = dict.welcomeKicker;
+        if (copyEl) copyEl.textContent = dict.welcomeCopy;
+        if (datesEl) datesEl.innerHTML = dict.welcomeDates;
+        if (step2Scroll) step2Scroll.textContent = dict.scroll2;
+        if (step3Label) step3Label.textContent = dict.step3Label;
+      }
+
+      if (titleEl && !hasGuestName) {
+        titleEl.textContent = dict.welcomeGenericTitle;
+      }
+    }
 
     function setLanguage(lang) {
       currentLang = translations[lang] ? lang : 'en';
@@ -1012,6 +1062,8 @@
         const key = el.getAttribute('data-i18n-html');
         if (dict[key]) el.innerHTML = dict[key];
       });
+
+      applyInviteModeText();
 
       if (opened) {
         const openBtn = document.getElementById('openBtn');
@@ -1443,20 +1495,45 @@
     const receptionMapLink = document.querySelector('#step3 .venue-link');
     if (receptionMapLink) receptionMapLink.addEventListener('click', () => SoundFX.mapReception());
 
-    // URL params: ?guest=Name&lang=ml
+    // URL params: ?guest=Name&lang=ml&invite=wedding|reception
     (function () {
       const params = new URLSearchParams(window.location.search);
-      const urlLang = (params.get('lang') || '').toLowerCase();
-      if (urlLang === 'ml' || urlLang === 'en') setLanguage(urlLang);
+      const rawInvite = (params.get('invite') || params.get('event') || params.get('type') || '').trim().toLowerCase();
+      if (rawInvite === 'wedding' || rawInvite === 'marriage') inviteMode = 'wedding';
+      else if (rawInvite === 'reception') inviteMode = 'reception';
+      else inviteMode = 'both';
+
+      const step2 = document.getElementById('step2');
+      const step3 = document.getElementById('step3');
+      const dot2 = document.querySelector('.dot[data-step="step2"]');
+      const dot3 = document.querySelector('.dot[data-step="step3"]');
+      if (inviteMode === 'wedding') {
+        if (step3) step3.style.display = 'none';
+        if (dot3) dot3.style.display = 'none';
+      } else if (inviteMode === 'reception') {
+        if (step2) step2.style.display = 'none';
+        if (dot2) dot2.style.display = 'none';
+      }
 
       const rawName = (params.get('guest') || params.get('name') || '').trim();
+      hasGuestName = Boolean(rawName);
+
+      const urlLang = (params.get('lang') || '').toLowerCase();
+      if (urlLang === 'ml' || urlLang === 'en') setLanguage(urlLang);
+      else applyInviteModeText();
+
       const overlay = document.getElementById('welcomeOverlay');
       if (!overlay) return;
 
-      if (rawName) {
-        const guestName = rawName.replace(/[<>]/g, '').slice(0, 100);
-        const guestSpan = document.getElementById('guestName');
-        if (guestSpan) guestSpan.textContent = guestName;
+      if (hasGuestName || inviteMode !== 'both') {
+        if (hasGuestName) {
+          const guestName = rawName.replace(/[<>]/g, '').slice(0, 100);
+          const guestSpan = document.getElementById('guestName');
+          if (guestSpan) guestSpan.textContent = guestName;
+        } else {
+          const titleEl = document.getElementById('welcomeTitle');
+          if (titleEl) titleEl.textContent = translations[currentLang].welcomeGenericTitle;
+        }
         overlay.classList.add('show');
         const btn = document.getElementById('welcomeButton');
         if (btn) {
@@ -1517,8 +1594,8 @@
       petals.appendChild(p);
     }
 
-    const sections = [...document.querySelectorAll('.panel[id^="step"]')],
-      dots = [...document.querySelectorAll('.dot')];
+    const sections = [...document.querySelectorAll('.panel[id^="step"]')].filter(s => s.style.display !== 'none'),
+      dots = [...document.querySelectorAll('.dot')].filter(d => d.style.display !== 'none');
     dots.forEach((dot, idx) => {
       dot.addEventListener('click', () => {
         SoundFX.stepDot(idx);
