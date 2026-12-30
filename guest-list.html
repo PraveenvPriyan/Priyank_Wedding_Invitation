@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="ml">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf6eb">
+  <title>Guest Invitation List | കുടുംബങ്ങളുടെ പട്ടിക — Priyank &amp; Amitha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --olive: #3d4d2c;
+      --olive-light: #596d42;
+      --sage: #7a8d62;
+      --sage-soft: #eef2e6;
+      --gold: #b89447;
+      --gold-soft: #dac592;
+      --cream: #faf6eb;
+      --card: #fffdf8;
+      --ink: #2c3523;
+      --muted: #666e59;
+      --border: #dfd6be;
+      --direct-bg: #e7f0fb;
+      --direct-ink: #1e4f8a;
+      --phone-bg: #f6efe0;
+      --phone-ink: #8a5a14;
+      --called-bg: #eaf3e1;
+      --called-ink: #2d5a27;
+      --danger: #a33a3a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 64px;
+      background: radial-gradient(ellipse at top, #fffefb, #f4edda 58%, #e6e1cb);
+      color: var(--ink);
+      font-family: 'Noto Sans Malayalam', 'Nirmala UI', Arial, sans-serif;
+      min-height: 100svh;
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .head .ornament {
+      color: var(--gold);
+      letter-spacing: .38em;
+      font-size: 15px;
+    }
+
+    .head h1 {
+      font-family: 'Cormorant Garamond', 'Noto Serif Malayalam', Georgia, serif;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 700;
+      color: var(--olive);
+      margin: 6px 0 2px;
+      line-height: 1.15;
+    }
+
+    .head p {
+      margin: 4px auto 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 12px;
+      color: var(--olive);
+      background: #fffaf0;
+      border: 1px solid var(--gold-soft);
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: background .18s, color .18s;
+    }
+
+    .nav-links a:hover {
+      background: var(--olive);
+      color: #fff8ef;
+    }
+
+    /* Stats Dashboard */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 1020px) {
+      .stats {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 18px #3d4d2c10;
+    }
+
+    .stat .lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .02em;
+    }
+
+    .stat .val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--olive);
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    .stat .sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .progress-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: #e7e2cf;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--sage), var(--olive));
+      transition: width .25s ease;
+    }
+
+    /* Controls Panel */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 28px #3d4d2c12;
+      margin-bottom: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #d5cab0;
+      border-radius: 999px;
+      font: 13.5px 'Noto Sans Malayalam', Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px #b8944726;
+    }
+
+    .actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    button.btn,
+    label.btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--olive);
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: linear-gradient(135deg, var(--olive), var(--olive-light));
+      color: #fdfaf0;
+      font: 600 12px 'Noto Sans Malayalam', Arial, sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform .15s, opacity .15s;
+    }
+
+    button.btn:hover,
+    label.btn:hover {
+      transform: translateY(-1px);
+    }
+
+    button.btn.secondary,
+    label.btn.secondary {
+      background: #fbf4e2;
+      color: var(--olive);
+      border-color: var(--gold);
+    }
+
+    button.btn.drive {
+      background: #e8f1fb;
+      color: #174ea6;
+      border-color: #a8c7fa;
+    }
+
+    button.btn.ghost {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #ede6d4;
+    }
+
+    .chip {
+      border: 1px solid #d5cab0;
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font: 600 12px 'Noto Sans Malayalam', Arial, sans-serif;
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .chip.active {
+      background: var(--olive);
+      color: #fffdf5;
+      border-color: var(--olive);
+    }
+
+    #status {
+      font-size: 12px;
+      color: var(--olive);
+      margin-top: 8px;
+      min-height: 16px;
+    }
+
+    /* Table */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      overflow-x: auto;
+      box-shadow: 0 12px 32px #3d4d2c12;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+      font-size: 13.5px;
+    }
+
+    thead th {
+      background: var(--olive);
+      color: #fdf9ee;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 11px 9px;
+      text-align: left;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    thead th.center,
+    tbody td.center {
+      text-align: center;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #ece6d7;
+      transition: background .15s;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fcfaf3;
+    }
+
+    tbody tr.is-called {
+      background: #f0f6e9 !important;
+    }
+
+    tbody tr:hover {
+      background: #f7f1df !important;
+    }
+
+    tbody td {
+      padding: 7px 8px;
+      vertical-align: middle;
+    }
+
+    .row-num {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .cell-input {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font: 13.5px 'Noto Sans Malayalam', Arial, sans-serif;
+      color: var(--ink);
+      background: transparent;
+      transition: border-color .15s, background .15s;
+    }
+
+    .cell-input:hover {
+      border-color: #dfd6be;
+      background: #fff;
+    }
+
+    .cell-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 2px #b8944726;
+    }
+
+    .name-input {
+      font-weight: 500;
+      min-width: 190px;
+    }
+
+    .count-input {
+      text-align: center;
+      width: 56px;
+      font-weight: 600;
+    }
+
+    .phone-cell {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 175px;
+    }
+
+    .phone-input {
+      border: 1px solid #e1d8c2;
+      background: #fff;
+      min-width: 125px;
+      font-family: Arial, sans-serif;
+      font-size: 12.5px;
+      padding: 6px 8px;
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #dfd6be;
+      background: #fff;
+      color: var(--olive);
+      display: inline-grid;
+      place-items: center;
+      text-decoration: none;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background .15s, color .15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--olive);
+      color: #fff;
+      border-color: var(--olive);
+    }
+
+    .icon-btn.del:hover {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .icon-btn.wa {
+      color: #1f6b3a;
+      border-color: #b9e0c5;
+      background: #eefaf1;
+    }
+
+    .icon-btn.wa:hover {
+      background: #1f6b3a;
+      color: #fff;
+      border-color: #1f6b3a;
+    }
+
+    .icon-btn.disabled {
+      opacity: .3;
+      pointer-events: none;
+    }
+
+    /* Call Type Segmented Toggle */
+    .type-toggle {
+      display: inline-flex;
+      border: 1px solid #d7ceb6;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .type-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 600 11.5px 'Noto Sans Malayalam', Arial, sans-serif;
+      padding: 5px 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, color .15s;
+    }
+
+    .type-btn + .type-btn {
+      border-left: 1px solid #e4dcc8;
+    }
+
+    .type-btn.active-direct {
+      background: var(--direct-bg);
+      color: var(--direct-ink);
+    }
+
+    .type-btn.active-phone {
+      background: var(--phone-bg);
+      color: var(--phone-ink);
+    }
+
+    /* Called Toggle Pill */
+    .called-btn {
+      border: 1px solid #d5cab0;
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font: 600 11.5px 'Noto Sans Malayalam', Arial, sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      min-width: 82px;
+      transition: all .15s;
+    }
+
+    .called-btn.done {
+      background: var(--called-bg);
+      color: var(--called-ink);
+      border-color: #93c47d;
+    }
+
+    .note-input {
+      min-width: 120px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+    }
+
+    .empty-state {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(34, 42, 24, .58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.show {
+      display: flex;
+    }
+
+    .modal {
+      width: min(100%, 660px);
+      max-height: 90svh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 64px rgba(20, 28, 14, .35);
+    }
+
+    .modal h2 {
+      margin: 0 0 8px;
+      color: var(--olive);
+      font-family: 'Cormorant Garamond', 'Noto Serif Malayalam', Georgia, serif;
+      font-size: 26px;
+    }
+
+    .modal h3 {
+      margin: 16px 0 6px;
+      color: var(--olive);
+      font-size: 14px;
+    }
+
+    .modal p,
+    .modal li {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .modal input[type="url"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d5cab0;
+      border-radius: 10px;
+      font: 13px Arial, sans-serif;
+    }
+
+    .modal pre {
+      background: #f4f1e6;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-height: 200px;
+      color: #2f3825;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .close-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sync-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f1ecd8;
+      color: var(--muted);
+    }
+
+    .sync-badge.ok {
+      background: var(--called-bg);
+      color: var(--called-ink);
+    }
+
+    /* Mobile Card View */
+    @media (max-width: 780px) {
+      .table-wrap {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      table,
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        background: var(--card) !important;
+        border: 1px solid var(--gold-soft);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 10px;
+        box-shadow: 0 6px 16px #3d4d2c10;
+      }
+
+      tbody tr.is-called {
+        background: #f0f6e9 !important;
+        border-color: #93c47d;
+      }
+
+      tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 5px 0;
+        border: 0;
+        text-align: right;
+      }
+
+      tbody td::before {
+        content: attr(data-label);
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+
+      .name-input {
+        min-width: 0;
+        text-align: right;
+      }
+
+      .phone-cell {
+        min-width: 0;
+        justify-content: flex-end;
+      }
+
+      .phone-input {
+        min-width: 0;
+        width: 145px;
+      }
+
+      .note-input {
+        min-width: 0;
+        text-align: right;
+      }
+
+      .row-actions {
+        justify-content: flex-end;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .nav-links,
+      .panel,
+      .icon-btn,
+      .row-actions,
+      th.col-actions,
+      td.col-actions {
+        display: none !important;
+      }
+
+      .stats {
+        grid-template-columns: repeat(6, 1fr);
+        margin-bottom: 10px;
+      }
+
+      .stat {
+        box-shadow: none;
+        padding: 6px 8px;
+      }
+
+      .table-wrap {
+        border: 0;
+        box-shadow: none;
+      }
+
+      table {
+        min-width: 0;
+        font-size: 9.5pt;
+      }
+
+      thead th {
+        position: static;
+        background: #3d4d2c !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      tbody td {
+        border: 1px solid #d5cab0;
+        padding: 4px 6px;
+      }
+
+      .cell-input {
+        border: 0;
+        padding: 0;
+        font-size: 9.5pt;
+      }
+
+      .type-toggle {
+        border: 0;
+      }
+
+      .type-btn:not(.active-direct):not(.active-phone) {
+        display: none;
+      }
+
+      .called-btn:not(.done) {
+        border: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div class="ornament">✿ ✦ ❀</div>
+      <h1>കുടുംബങ്ങളുടെ പട്ടിക · Guest Call Tracker</h1>
+      <p>Priyank &amp; Amitha — Phone numbers, invitation call type (Direct / Phone), called status &amp; Google Drive / Sheets sync.</p>
+      <div class="nav-links">
+        <a href="index.html">← Invitation</a>
+        <a href="qr-card-generator.html">QR Card Generator</a>
+        <a href="qr-generator.html">Simple QR</a>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Invitation summary">
+      <div class="stat">
+        <div class="lbl">ആകെ കുടുംബങ്ങൾ (Total)</div>
+        <div class="val" id="statTotal">0</div>
+        <div class="sub">With phone: <span id="statWithPhone">0</span></div>
+      </div>
+      <div class="stat">
+        <div class="lbl">വിളിച്ചു (Called)</div>
+        <div class="val" id="statCalled">0</div>
+        <div class="progress-bar"><div class="progress-fill" id="calledBar"></div></div>
+      </div>
+      <div class="stat">
+        <div class="lbl">ബാക്കി (Pending)</div>
+        <div class="val" id="statPending">0</div>
+        <div class="sub" id="statPct">0% done</div>
+      </div>
+      <div class="stat">
+        <div class="lbl">നേരിട്ട് / ഫോൺ</div>
+        <div class="val"><span id="statDirect">0</span> / <span id="statPhone">0</span></div>
+        <div class="sub">Direct / Phone</div>
+      </div>
+      <div class="stat">
+        <div class="lbl">24-ന് ആകെ (Wedding)</div>
+        <div class="val" id="stat24">0</div>
+        <div class="sub" id="stat24Ticks">0 marked ✓</div>
+      </div>
+      <div class="stat">
+        <div class="lbl">31 / 30-ന് ആകെ (Reception)</div>
+        <div class="val" id="stat31">0</div>
+        <div class="sub">Guests total</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Controls">
+      <div class="toolbar">
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="പേര്, നമ്പർ അല്ലെങ്കിൽ ഫോൺ തിരയുക… (Search name, phone, #)">
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" id="addRowBtn">+ Add Family</button>
+          <button type="button" class="btn secondary" id="exportCsvBtn">📊 CSV (Google Sheets)</button>
+          <button type="button" class="btn secondary" id="exportJsonBtn">💾 Backup JSON</button>
+          <label class="btn secondary" for="importFile">📂 Import<input id="importFile" type="file" accept=".json,.csv" hidden></label>
+          <button type="button" class="btn drive" id="driveBtn">☁️ Google Drive Sync</button>
+          <button type="button" class="btn ghost" id="printBtn">🖨 Print</button>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter guest list">
+        <button type="button" class="chip active" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="pending">Pending</button>
+        <button type="button" class="chip" data-filter="called">✓ Called</button>
+        <button type="button" class="chip" data-filter="direct">Direct (നേരിട്ട്)</button>
+        <button type="button" class="chip" data-filter="phone">Phone (ഫോൺ)</button>
+        <button type="button" class="chip" data-filter="nophone">No Phone</button>
+        <button type="button" class="chip" data-filter="has24">24-ന് (Wedding)</button>
+        <button type="button" class="chip" data-filter="has31">31/30-ന് (Reception)</button>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="center" style="width:48px">#</th>
+            <th>പേര് / കുടുംബം (Family Name)</th>
+            <th class="center" style="width:68px">24</th>
+            <th class="center" style="width:74px">31 / 30</th>
+            <th style="width:205px">Phone Number</th>
+            <th class="center" style="width:140px">Call Type</th>
+            <th class="center" style="width:105px">Called?</th>
+            <th style="width:145px">Notes</th>
+            <th class="center col-actions" style="width:78px">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="guestBody"></tbody>
+      </table>
+      <div id="emptyState" class="empty-state" hidden>No matching families found.</div>
+    </div>
+  </div>
+
+  <!-- Google Drive / Google Sheets Sync Modal -->
+  <div class="modal-bg" id="driveModal" role="dialog" aria-modal="true" aria-labelledby="driveTitle">
+    <div class="modal">
+      <div class="close-row">
+        <h2 id="driveTitle">☁️ Keep Your List in Google Drive</h2>
+        <button type="button" class="icon-btn" id="closeDriveModal" aria-label="Close">✕</button>
+      </div>
+      <p>Your changes auto-save in this browser right away. To keep a copy in <b>Google Drive</b> and share/edit across phone and laptop, choose either option below:</p>
+
+      <h3>Option 1: Quick Upload to Google Drive / Google Sheets (Recommended)</h3>
+      <ol>
+        <li>Click <b>📊 CSV (Google Sheets)</b> to download a UTF-8 file (Malayalam displays cleanly).</li>
+        <li>Upload it to <b>Google Drive</b> and open it with <b>Google Sheets</b>.</li>
+        <li>Or save a <b>💾 Backup JSON</b> in Drive and use <b>📂 Import</b> on any device to continue updating.</li>
+      </ol>
+
+      <h3>Option 2: Live Sync Directly to a Google Sheet (Optional, Free)</h3>
+      <p>Create a Google Sheet → <b>Extensions → Apps Script</b> → paste the script below → <b>Deploy → Web app</b> (Access: <i>Anyone</i>) → paste the URL here:</p>
+      <input id="syncUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+      <div class="modal-actions">
+        <button type="button" class="btn" id="saveSyncUrlBtn">Save URL</button>
+        <button type="button" class="btn secondary" id="pushSheetBtn">⬆ Push to Google Sheet</button>
+        <button type="button" class="btn secondary" id="pullSheetBtn">⬇ Pull from Google Sheet</button>
+        <span class="sync-badge" id="syncStatus">Not connected</span>
+      </div>
+
+      <pre id="appsScriptCode">function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  sheet.clearContents();
+  sheet.appendRow(['ID', 'Name', '24', '31/30', 'Phone', 'CallType', 'Called', 'Notes']);
+  data.rows.forEach(function(r) {
+    sheet.appendRow([r.id, r.name, r.count24, r.count31, r.phone, r.callType, r.called ? 'Yes' : 'No', r.notes]);
+  });
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, count: data.rows.length }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var values = sheet.getDataRange().getValues();
+  var rows = values.slice(1).filter(function(r) { return r[1]; }).map(function(r) {
+    return {
+      id: Number(r[0]) || 0,
+      name: String(r[1] || ''),
+      count24: String(r[2] || ''),
+      count31: String(r[3] || ''),
+      phone: String(r[4] || ''),
+      callType: String(r[5] || ''),
+      called: String(r[6]).toLowerCase() === 'yes' || r[6] === true,
+      notes: String(r[7] || '')
+    };
+  });
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, rows: rows }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="copyScriptBtn">📋 Copy Apps Script</button>
+        <button type="button" class="btn ghost" id="resetDataBtn" style="color:#a33a3a;border-color:#e2b8b8">↺ Reset to Original 137</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pa_guest_list_v1';
+    const SYNC_URL_KEY = 'pa_guest_sync_url';
+    const INVITE_BASE_URL = 'https://weddinginvitationpriyankamita.vercel.app/';
+
+    // Exact 137 families imported from കുടുംബങ്ങളുടെ_പട്ടിക_Families_List.html
+    const DEFAULT_FAMILIES = [
+      { id: 1, name: 'അച്ചാച്ചൻ', count24: '2', count31: '3' },
+      { id: 2, name: 'മനീഷ', count24: '', count31: '2' },
+      { id: 3, name: 'ഷിബിന്റെ സഹോദരി', count24: '', count31: '' },
+      { id: 4, name: 'കല്ലൂർ - സംഗീത്', count24: '4', count31: '4' },
+      { id: 5, name: 'സുപ്രിയ', count24: '3', count31: '4' },
+      { id: 6, name: 'സൗഭാഗ്യ', count24: '3', count31: '3' },
+      { id: 7, name: 'തിലകൻ കല്ലൂർ', count24: '2', count31: '2' },
+      { id: 8, name: 'കണ്ണൻ', count24: '2', count31: '5' },
+      { id: 9, name: 'രാജേഷ്', count24: '2', count31: '2' },
+      { id: 10, name: 'അനു സംഗീത്', count24: '1', count31: '2' },
+      { id: 11, name: 'ഓമന', count24: '2', count31: '2' },
+      { id: 12, name: 'അനു കിഷോർ', count24: '4', count31: '4' },
+      { id: 13, name: 'ലിനു കിഷോർ', count24: '4', count31: '4' },
+      { id: 14, name: 'പുഷ്പൻ', count24: '3', count31: '3' },
+      { id: 15, name: 'ഗോപിനാഥൻ - വട്ടുകുളം', count24: '2', count31: '2' },
+      { id: 16, name: 'ഉണ്ണികൃഷ്ണൻ - വട്ടുകുളം', count24: '0', count31: '1' },
+      { id: 17, name: 'മനു - വട്ടുകുളം', count24: '2', count31: '4' },
+      { id: 18, name: 'ബാബു - വട്ടുകുളം', count24: '2', count31: '2' },
+      { id: 19, name: 'സന്തോഷ് - വട്ടുകുളം', count24: '2', count31: '2' },
+      { id: 20, name: 'സുന്ദരൻ - വട്ടുകുളം', count24: '2', count31: '4' },
+      { id: 21, name: 'സാവിത്രി - വട്ടുകുളം', count24: '4', count31: '5' },
+      { id: 22, name: 'ചീരൻ സുധി', count24: '2', count31: '3' },
+      { id: 23, name: 'ലീല ജയൻ', count24: '', count31: '2' },
+      { id: 24, name: 'സുബ്രൻ വട്ടുകുളം', count24: '2', count31: '4' },
+      { id: 25, name: 'സുരേഷ് - വട്ടുകുളം', count24: '2', count31: '3' },
+      { id: 26, name: 'മല്ലി - യശോദ', count24: '2', count31: '2' },
+      { id: 27, name: 'മികേഷ്', count24: '1', count31: '1' },
+      { id: 28, name: 'അജേഷ്', count24: '3', count31: '4' },
+      { id: 29, name: 'സുഭദ്ര', count24: '2', count31: '2' },
+      { id: 30, name: 'രാജൻ പുത്തൻപുര', count24: '2', count31: '2' },
+      { id: 31, name: 'ബാബു പുത്തൻപുര', count24: '2', count31: '2' },
+      { id: 32, name: 'ശകുന്തള', count24: '3', count31: '3' },
+      { id: 33, name: 'സതി', count24: '2', count31: '2' },
+      { id: 34, name: 'വനജ', count24: '2', count31: '2' },
+      { id: 35, name: 'സുധി', count24: '4', count31: '4' },
+      { id: 36, name: 'ഗിരിജ', count24: '3', count31: '3' },
+      { id: 37, name: 'സുന്ദരാവു', count24: '1', count31: '1' },
+      { id: 38, name: 'അക്കു', count24: '3', count31: '3' },
+      { id: 39, name: 'സുഗ', count24: '2', count31: '2' },
+      { id: 40, name: 'സാവിത്രി പൊട്ടൻകണ്ടം', count24: '1', count31: '3' },
+      { id: 41, name: 'സുനി പൊട്ടൻകണ്ടം', count24: '2', count31: '2' },
+      { id: 42, name: 'ശാന്ത മുല്ലശ്ശേരി', count24: '2', count31: '2' },
+      { id: 43, name: 'ശാന്ത', count24: '1', count31: '1' },
+      { id: 44, name: 'ശിങ്കിരി പൊട്ടൻകണ്ടം', count24: '1', count31: '1' },
+      { id: 45, name: 'രമണി രഘു', count24: '2', count31: '2' },
+      { id: 46, name: 'പ്രേമ', count24: '1', count31: '1' },
+      { id: 47, name: 'നീതു', count24: '2', count31: '2' },
+      { id: 48, name: 'രമേശ് വാത്തിയത്ത്', count24: '', count31: '1' },
+      { id: 49, name: 'സുരേഷ് വാത്തിയത്ത്', count24: '', count31: '1' },
+      { id: 50, name: 'സുഭാഷ് വാത്തിയത്ത്', count24: '', count31: '1' },
+      { id: 51, name: 'അനൂപ്', count24: '2', count31: '3' },
+      { id: 52, name: 'മായ', count24: '2', count31: '3' },
+      { id: 53, name: 'ആലപ്പാട്', count24: '2', count31: '3' },
+      { id: 54, name: 'സിന്ധു', count24: '2', count31: '2' },
+      { id: 55, name: 'രാജി', count24: '2', count31: '2' },
+      { id: 56, name: 'ശിവൻ മണലൂർ', count24: '2', count31: '2' },
+      { id: 57, name: 'കൊടുങ്ങല്ലൂർ വേണു', count24: '3', count31: '3' },
+      { id: 58, name: 'കൊടുങ്ങല്ലൂർ 1', count24: '', count31: '1' },
+      { id: 59, name: 'കൊടുങ്ങല്ലൂർ 2', count24: '', count31: '1' },
+      { id: 60, name: 'കൊടുങ്ങല്ലൂർ 3', count24: '', count31: '' },
+      { id: 61, name: 'കൊടുങ്ങല്ലൂർ 4 (അങ്കിൾ)', count24: '', count31: '' },
+      { id: 62, name: 'കൊടുങ്ങല്ലൂർ - അച്ചാച്ചൻ', count24: '', count31: '' },
+      { id: 63, name: 'ദാസൻ കുന്നത്തലപ്പൻ', count24: '2', count31: '2' },
+      { id: 64, name: 'പൂങ്കുന്നം', count24: '', count31: '2' },
+      { id: 65, name: 'സുഭാഷ്', count24: '', count31: '1' },
+      { id: 66, name: 'സരോജിനി', count24: '2', count31: '5' },
+      { id: 67, name: 'സിന്ധു', count24: '2', count31: '2' },
+      { id: 68, name: 'അണ്ണൻ - വടക്കേ', count24: '', count31: '2' },
+      { id: 69, name: 'കുറുപ്പ് ആനാഥൻ', count24: '', count31: '1' },
+      { id: 70, name: 'ബിജു', count24: '', count31: '2' },
+      { id: 71, name: 'ഉഷ ഐപ്പുട്ടി', count24: '', count31: '1' },
+      { id: 72, name: 'മേശരൻ', count24: '', count31: '1' },
+      { id: 73, name: 'ജയൻ കല്ലടത്തിൽ', count24: '', count31: '1' },
+      { id: 74, name: 'വാമനൻ', count24: '2', count31: '2' },
+      { id: 75, name: 'ജോസ് പൊറക്കാരൻ', count24: '1', count31: '1' },
+      { id: 76, name: 'തിലകൻ', count24: '0', count31: '1' },
+      { id: 77, name: 'ഗോപി', count24: '', count31: '1' },
+      { id: 78, name: 'പുലിക്കൻ', count24: '', count31: '1' },
+      { id: 79, name: 'ചെറുമഠത്തിൽ (മോഹനൻ, മണി, സുബ്രൻ)', count24: '', count31: '4' },
+      { id: 80, name: 'പ്രകാശൻ', count24: '', count31: '1' },
+      { id: 81, name: 'ലല്ലു', count24: '', count31: '' },
+      { id: 82, name: 'ഏലിയ', count24: '', count31: '' },
+      { id: 83, name: 'വേണു ആലടൻ', count24: '', count31: '1' },
+      { id: 84, name: 'രമേശ് - ആലടൻ', count24: '', count31: '1' },
+      { id: 85, name: 'അജയൻ ആലുക്ക', count24: '', count31: '1' },
+      { id: 86, name: 'വിനയൻ ആലുക്ക', count24: '', count31: '1' },
+      { id: 87, name: 'മണി ആലുക്ക', count24: '', count31: '1' },
+      { id: 88, name: 'ശ്രീനി ആലുക്ക', count24: '', count31: '1' },
+      { id: 89, name: 'ഗിരിജൻ', count24: '', count31: '1' },
+      { id: 90, name: 'ഷൈജൻ', count24: '', count31: '1' },
+      { id: 91, name: 'സിൽവി', count24: '', count31: '2' },
+      { id: 92, name: 'ജൈനി', count24: '', count31: '2' },
+      { id: 93, name: 'ഫെഡറിക്', count24: '', count31: '2' },
+      { id: 94, name: 'രമേശ്', count24: '', count31: '1' },
+      { id: 95, name: 'ജോസ്', count24: '', count31: '3' },
+      { id: 96, name: 'ഷെറിൻ', count24: '', count31: '2' },
+      { id: 97, name: 'ജോസ്', count24: '', count31: '2' },
+      { id: 98, name: 'മണി', count24: '', count31: '2' },
+      { id: 99, name: 'റോസിലി', count24: '', count31: '' },
+      { id: 100, name: 'മേഴ്സി', count24: '', count31: '1' },
+      { id: 101, name: 'വാസന്തി', count24: '', count31: '1' },
+      { id: 102, name: 'പുഷ്പൻ', count24: '', count31: '2' },
+      { id: 103, name: 'വർഗീസ് ബിജു', count24: '', count31: '1' },
+      { id: 104, name: 'വിനീഷ്', count24: '', count31: '1' },
+      { id: 105, name: 'ലിബി', count24: '', count31: '2' },
+      { id: 106, name: 'മുരളി', count24: '', count31: '2' },
+      { id: 107, name: 'ബിജു', count24: '', count31: '2' },
+      { id: 108, name: 'ധന്യ - സബോള', count24: '', count31: '2' },
+      { id: 109, name: 'രാജു', count24: '', count31: '2' },
+      { id: 110, name: 'ശിവദാസൻ', count24: '', count31: '2' },
+      { id: 111, name: 'സുന്ദരൻ', count24: '', count31: '1' },
+      { id: 112, name: 'ജാൻസി', count24: '', count31: '2' },
+      { id: 113, name: 'മണി', count24: '', count31: '1' },
+      { id: 114, name: 'ഷിബു', count24: '', count31: '2' },
+      { id: 115, name: 'അമ്പാടി', count24: '', count31: '1' },
+      { id: 116, name: 'കൊച്ചമൻ', count24: '1', count31: '2' },
+      { id: 117, name: 'സോമൻ', count24: '', count31: '1' },
+      { id: 118, name: 'ഭാസി', count24: '', count31: '1' },
+      { id: 119, name: 'ഡേവീസ്', count24: '', count31: '1' },
+      { id: 120, name: 'സരസു', count24: '', count31: '1' },
+      { id: 121, name: 'വാസന്തി ഷാപ്പ്', count24: '', count31: '1' },
+      { id: 122, name: 'സതീശൻ', count24: '2', count31: '4' },
+      { id: 123, name: 'ജോസ്', count24: '', count31: '3' },
+      { id: 124, name: 'പീറ്റർ', count24: '', count31: '4' },
+      { id: 125, name: 'ട്രീസ', count24: '', count31: '4' },
+      { id: 126, name: 'ആശാരി', count24: '', count31: '2' },
+      { id: 127, name: 'റിന്റോ', count24: '✓', count31: '' },
+      { id: 128, name: 'പ്രേമ', count24: '✓', count31: '' },
+      { id: 129, name: 'തറവുകാരൻ', count24: '✓', count31: '' },
+      { id: 130, name: 'നാഷ്', count24: '✓', count31: '' },
+      { id: 131, name: 'ജിന്റോ', count24: '', count31: '' },
+      { id: 132, name: 'ഡെജിൻ', count24: '', count31: '' },
+      { id: 133, name: 'ടൈസൺ', count24: '', count31: '' },
+      { id: 134, name: 'ജെറിൻ', count24: '', count31: '' },
+      { id: 135, name: 'നന്ദു', count24: '', count31: '' },
+      { id: 136, name: 'നിവേദ്', count24: '', count31: '' },
+      { id: 137, name: 'സിജോ പ്രണവ്', count24: '', count31: '' }
+    ];
+
+    const $ = id => document.getElementById(id);
+    let currentFilter = 'all';
+    let rows = loadRows();
+
+    function normalizeRow(r, idx) {
+      return {
+        id: Number(r.id) || (idx + 1),
+        name: String(r.name || ''),
+        count24: r.count24 === undefined || r.count24 === null ? '' : String(r.count24),
+        count31: r.count31 === undefined || r.count31 === null ? '' : String(r.count31),
+        phone: String(r.phone || ''),
+        callType: (r.callType === 'direct' || r.callType === 'phone') ? r.callType : '',
+        called: Boolean(r.called),
+        notes: String(r.notes || '')
+      };
+    }
+
+    function loadRows() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length) {
+            return parsed.map(normalizeRow);
+          }
+        }
+      } catch (_) { }
+      return DEFAULT_FAMILIES.map(normalizeRow);
+    }
+
+    function saveRows(msg) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+      } catch (_) { }
+      updateStats();
+      if (msg) setStatus(msg);
+    }
+
+    function setStatus(text) {
+      $('status').textContent = text;
+    }
+
+    function cleanTel(phone) {
+      return String(phone || '').replace(/[^\d+]/g, '');
+    }
+
+    function waPhone(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      return digits.length === 10 ? '91' + digits : digits;
+    }
+
+    function parseNum(v) {
+      const n = Number(String(v || '').trim());
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    }
+
+    function updateStats() {
+      const total = rows.length;
+      const called = rows.filter(r => r.called).length;
+      const pending = total - called;
+      const direct = rows.filter(r => r.callType === 'direct').length;
+      const phoneCnt = rows.filter(r => r.callType === 'phone').length;
+      const withPhone = rows.filter(r => cleanTel(r.phone)).length;
+      const sum24 = rows.reduce((s, r) => s + parseNum(r.count24), 0);
+      const tick24 = rows.filter(r => String(r.count24).trim() === '✓').length;
+      const sum31 = rows.reduce((s, r) => s + parseNum(r.count31), 0);
+      const pct = total ? Math.round((called / total) * 100) : 0;
+
+      $('statTotal').textContent = total;
+      $('statWithPhone').textContent = withPhone;
+      $('statCalled').textContent = called;
+      $('statPending').textContent = pending;
+      $('statPct').textContent = `${pct}% done`;
+      $('calledBar').style.width = `${pct}%`;
+      $('statDirect').textContent = direct;
+      $('statPhone').textContent = phoneCnt;
+      $('stat24').textContent = sum24;
+      $('stat24Ticks').textContent = `${tick24} marked ✓`;
+      $('stat31').textContent = sum31;
+    }
+
+    function matchesFilter(r, q) {
+      if (currentFilter === 'pending' && r.called) return false;
+      if (currentFilter === 'called' && !r.called) return false;
+      if (currentFilter === 'direct' && r.callType !== 'direct') return false;
+      if (currentFilter === 'phone' && r.callType !== 'phone') return false;
+      if (currentFilter === 'nophone' && cleanTel(r.phone)) return false;
+      if (currentFilter === 'has24' && !String(r.count24).trim()) return false;
+      if (currentFilter === 'has31' && !String(r.count31).trim()) return false;
+
+      if (!q) return true;
+      return (
+        String(r.id).includes(q) ||
+        r.name.toLowerCase().includes(q) ||
+        r.phone.toLowerCase().includes(q) ||
+        r.notes.toLowerCase().includes(q)
+      );
+    }
+
+    function render() {
+      const tbody = $('guestBody');
+      tbody.replaceChildren();
+      const q = $('searchInput').value.trim().toLowerCase();
+      const filtered = rows.filter(r => matchesFilter(r, q));
+
+      $('emptyState').hidden = filtered.length > 0;
+
+      const frag = document.createDocumentFragment();
+      filtered.forEach(r => {
+        const tr = document.createElement('tr');
+        if (r.called) tr.className = 'is-called';
+
+        // #
+        const tdId = document.createElement('td');
+        tdId.className = 'center row-num';
+        tdId.dataset.label = '#';
+        tdId.textContent = r.id;
+
+        // Name
+        const tdName = document.createElement('td');
+        tdName.dataset.label = 'പേര് / കുടുംബം';
+        const nameInp = document.createElement('input');
+        nameInp.type = 'text';
+        nameInp.className = 'cell-input name-input';
+        nameInp.value = r.name;
+        nameInp.addEventListener('change', () => {
+          r.name = nameInp.value.trim();
+          saveRows(`Saved "${r.name || '#' + r.id}"`);
+        });
+        tdName.appendChild(nameInp);
+
+        // 24
+        const td24 = document.createElement('td');
+        td24.className = 'center';
+        td24.dataset.label = '24 (Wedding)';
+        const c24Inp = document.createElement('input');
+        c24Inp.type = 'text';
+        c24Inp.className = 'cell-input count-input';
+        c24Inp.value = r.count24;
+        c24Inp.addEventListener('change', () => {
+          r.count24 = c24Inp.value.trim();
+          saveRows();
+        });
+        td24.appendChild(c24Inp);
+
+        // 31 / 30
+        const td31 = document.createElement('td');
+        td31.className = 'center';
+        td31.dataset.label = '31/30 (Reception)';
+        const c31Inp = document.createElement('input');
+        c31Inp.type = 'text';
+        c31Inp.className = 'cell-input count-input';
+        c31Inp.value = r.count31;
+        c31Inp.addEventListener('change', () => {
+          r.count31 = c31Inp.value.trim();
+          saveRows();
+        });
+        td31.appendChild(c31Inp);
+
+        // Phone + quick call / WhatsApp buttons
+        const tdPhone = document.createElement('td');
+        tdPhone.dataset.label = 'Phone';
+        const pWrap = document.createElement('div');
+        pWrap.className = 'phone-cell';
+        const pInp = document.createElement('input');
+        pInp.type = 'tel';
+        pInp.className = 'cell-input phone-input';
+        pInp.placeholder = 'Enter phone…';
+        pInp.value = r.phone;
+
+        const callLink = document.createElement('a');
+        callLink.className = 'icon-btn';
+        callLink.title = 'Call';
+        callLink.textContent = '📞';
+
+        const waLink = document.createElement('a');
+        waLink.className = 'icon-btn wa';
+        waLink.target = '_blank';
+        waLink.rel = 'noopener noreferrer';
+        waLink.title = 'Send invite on WhatsApp';
+        waLink.textContent = '💬';
+
+        const syncLinks = () => {
+          const tel = cleanTel(r.phone);
+          const wp = waPhone(r.phone);
+          if (tel) {
+            callLink.href = `tel:${tel}`;
+            callLink.classList.remove('disabled');
+          } else {
+            callLink.removeAttribute('href');
+            callLink.classList.add('disabled');
+          }
+          if (wp) {
+            const u = new URL(INVITE_BASE_URL);
+            u.searchParams.set('guest', r.name);
+            u.searchParams.set('lang', 'ml');
+            const msg = `പ്രിയപ്പെട്ട ${r.name},\n\nസ്നേഹത്തോടും സന്തോഷത്തോടും കൂടി പ്രിയാങ്കിന്റെയും അമിതയുടെയും വിവാഹത്തിൽ പങ്കുചേരാൻ ക്ഷണിക്കുന്നു! 💐\n\n${u.href}`;
+            waLink.href = `https://wa.me/${wp}?text=${encodeURIComponent(msg)}`;
+            waLink.classList.remove('disabled');
+          } else {
+            waLink.removeAttribute('href');
+            waLink.classList.add('disabled');
+          }
+        };
+        syncLinks();
+
+        pInp.addEventListener('input', () => {
+          r.phone = pInp.value;
+          syncLinks();
+        });
+        pInp.addEventListener('change', () => {
+          r.phone = pInp.value.trim();
+          syncLinks();
+          saveRows(`Saved phone for ${r.name}`);
+        });
+        pWrap.append(pInp, callLink, waLink);
+        tdPhone.appendChild(pWrap);
+
+        // Call Type: Direct / Phone
+        const tdType = document.createElement('td');
+        tdType.className = 'center';
+        tdType.dataset.label = 'Call Type';
+        const toggle = document.createElement('div');
+        toggle.className = 'type-toggle';
+
+        const btnDirect = document.createElement('button');
+        btnDirect.type = 'button';
+        btnDirect.className = 'type-btn' + (r.callType === 'direct' ? ' active-direct' : '');
+        btnDirect.textContent = 'Direct';
+        btnDirect.addEventListener('click', () => {
+          r.callType = r.callType === 'direct' ? '' : 'direct';
+          saveRows();
+          render();
+        });
+
+        const btnPhone = document.createElement('button');
+        btnPhone.type = 'button';
+        btnPhone.className = 'type-btn' + (r.callType === 'phone' ? ' active-phone' : '');
+        btnPhone.textContent = 'Phone';
+        btnPhone.addEventListener('click', () => {
+          r.callType = r.callType === 'phone' ? '' : 'phone';
+          saveRows();
+          render();
+        });
+
+        toggle.append(btnDirect, btnPhone);
+        tdType.appendChild(toggle);
+
+        // Called?
+        const tdCalled = document.createElement('td');
+        tdCalled.className = 'center';
+        tdCalled.dataset.label = 'Called?';
+        const calledBtn = document.createElement('button');
+        calledBtn.type = 'button';
+        calledBtn.className = 'called-btn' + (r.called ? ' done' : '');
+        calledBtn.textContent = r.called ? '✓ Called' : 'Pending';
+        calledBtn.addEventListener('click', () => {
+          r.called = !r.called;
+          saveRows(r.called ? `Marked "${r.name}" as Called ✓` : `Marked "${r.name}" as Pending`);
+          render();
+        });
+        tdCalled.appendChild(calledBtn);
+
+        // Notes
+        const tdNotes = document.createElement('td');
+        tdNotes.dataset.label = 'Notes';
+        const nInp = document.createElement('input');
+        nInp.type = 'text';
+        nInp.className = 'cell-input note-input';
+        nInp.placeholder = 'Note…';
+        nInp.value = r.notes;
+        nInp.addEventListener('change', () => {
+          r.notes = nInp.value.trim();
+          saveRows();
+        });
+        tdNotes.appendChild(nInp);
+
+        // Actions
+        const tdAct = document.createElement('td');
+        tdAct.className = 'center col-actions';
+        tdAct.dataset.label = 'Actions';
+        const aWrap = document.createElement('div');
+        aWrap.className = 'row-actions';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'icon-btn';
+        copyBtn.title = 'Copy personal invitation link';
+        copyBtn.textContent = '🔗';
+        copyBtn.addEventListener('click', async () => {
+          const u = new URL(INVITE_BASE_URL);
+          u.searchParams.set('guest', r.name);
+          u.searchParams.set('lang', 'ml');
+          try {
+            await navigator.clipboard.writeText(u.href);
+            setStatus(`Copied invitation link for "${r.name}"`);
+          } catch (_) {
+            prompt('Copy invitation link:', u.href);
+          }
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'icon-btn del';
+        delBtn.title = 'Remove row';
+        delBtn.textContent = '🗑';
+        delBtn.addEventListener('click', () => {
+          if (!confirm(`Remove "${r.name}" from the list?`)) return;
+          rows = rows.filter(item => item !== r);
+          saveRows(`Removed "${r.name}"`);
+          render();
+        });
+
+        aWrap.append(copyBtn, delBtn);
+        tdAct.appendChild(aWrap);
+
+        tr.append(tdId, tdName, td24, td31, tdPhone, tdType, tdCalled, tdNotes, tdAct);
+        frag.appendChild(tr);
+      });
+
+      tbody.appendChild(frag);
+      updateStats();
+    }
+
+    // Filters & search
+    $('searchInput').addEventListener('input', render);
+    document.querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        currentFilter = ch.dataset.filter;
+        document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === ch));
+        render();
+      });
+    });
+
+    // Add family
+    $('addRowBtn').addEventListener('click', () => {
+      const name = prompt('Enter family / guest name:');
+      if (!name || !name.trim()) return;
+      const nextId = rows.reduce((m, r) => Math.max(m, r.id), 0) + 1;
+      rows.unshift(normalizeRow({ id: nextId, name: name.trim() }, 0));
+      saveRows(`Added "${name.trim()}" (#${nextId})`);
+      $('searchInput').value = '';
+      currentFilter = 'all';
+      document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.filter === 'all'));
+      render();
+    });
+
+    // Download helper
+    function triggerDownload(content, fileName, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 2500);
+    }
+
+    function csvCell(v) {
+      const s = String(v === undefined || v === null ? '' : v);
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    // Export CSV (UTF-8 BOM so Malayalam opens cleanly in Google Sheets / Excel)
+    $('exportCsvBtn').addEventListener('click', () => {
+      const header = ['#', 'Name', '24 (Wedding)', '31/30 (Reception)', 'Phone', 'Call Type', 'Called', 'Notes'].map(csvCell).join(',');
+      const lines = rows.map(r => [
+        r.id,
+        r.name,
+        r.count24,
+        r.count31,
+        r.phone,
+        r.callType === 'direct' ? 'Direct' : r.callType === 'phone' ? 'Phone' : '',
+        r.called ? 'Yes' : 'No',
+        r.notes
+      ].map(csvCell).join(','));
+      const csv = '\uFEFF' + [header, ...lines].join('\r\n');
+      triggerDownload(csv, 'Priyank-Amitha-Guest-List.csv', 'text/csv;charset=utf-8');
+      setStatus('Exported CSV (UTF-8) — upload to Google Drive and open with Google Sheets!');
+    });
+
+    // Export Backup JSON
+    $('exportJsonBtn').addEventListener('click', () => {
+      triggerDownload(JSON.stringify(rows, null, 2), 'Priyank-Amitha-Guest-List-Backup.json', 'application/json');
+      setStatus('Downloaded JSON backup — save it to Google Drive anytime.');
+    });
+
+    // Import JSON or CSV
+    function parseCsvLine(line) {
+      const out = [];
+      let cur = '';
+      let inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (inQ) {
+          if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+          else if (ch === '"') inQ = false;
+          else cur += ch;
+        } else {
+          if (ch === '"') inQ = true;
+          else if (ch === ',') { out.push(cur); cur = ''; }
+          else cur += ch;
+        }
+      }
+      out.push(cur);
+      return out;
+    }
+
+    $('importFile').addEventListener('change', async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = (await file.text()).replace(/^\uFEFF/, '');
+        let imported = [];
+        if (file.name.toLowerCase().endsWith('.json')) {
+          const parsed = JSON.parse(text);
+          if (!Array.isArray(parsed)) throw new Error('Invalid JSON list');
+          imported = parsed.map(normalizeRow);
+        } else {
+          const lines = text.split(/\r?\n/).filter(l => l.trim());
+          imported = lines.slice(1).map((line, i) => {
+            const cols = parseCsvLine(line);
+            const ct = String(cols[5] || '').trim().toLowerCase();
+            const cd = String(cols[6] || '').trim().toLowerCase();
+            return normalizeRow({
+              id: Number(cols[0]) || (i + 1),
+              name: cols[1] || '',
+              count24: cols[2] || '',
+              count31: cols[3] || '',
+              phone: cols[4] || '',
+              callType: ct.startsWith('d') ? 'direct' : ct.startsWith('p') ? 'phone' : '',
+              called: cd === 'yes' || cd === 'true' || cd === '1' || cd === '✓',
+              notes: cols[7] || ''
+            }, i);
+          }).filter(r => r.name);
+        }
+        if (!imported.length) throw new Error('No rows found in file');
+        rows = imported;
+        saveRows(`Imported ${rows.length} families from ${file.name}`);
+        render();
+      } catch (err) {
+        alert('Could not import file: ' + err.message);
+      }
+      e.target.value = '';
+    });
+
+    $('printBtn').addEventListener('click', () => window.print());
+
+    // Google Drive / Sheets Sync Modal
+    const modal = $('driveModal');
+    const syncStatus = $('syncStatus');
+
+    function refreshSyncBadge() {
+      const url = localStorage.getItem(SYNC_URL_KEY) || '';
+      $('syncUrlInput').value = url;
+      syncStatus.textContent = url ? 'URL saved' : 'Not connected';
+      syncStatus.classList.toggle('ok', Boolean(url));
+    }
+
+    $('driveBtn').addEventListener('click', () => {
+      refreshSyncBadge();
+      modal.classList.add('show');
+    });
+    $('closeDriveModal').addEventListener('click', () => modal.classList.remove('show'));
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.classList.remove('show');
+    });
+
+    $('saveSyncUrlBtn').addEventListener('click', () => {
+      const url = $('syncUrlInput').value.trim();
+      if (url && !url.startsWith('https://script.google.com/')) {
+        alert('Please enter a valid Google Apps Script Web App URL starting with https://script.google.com/');
+        return;
+      }
+      localStorage.setItem(SYNC_URL_KEY, url);
+      refreshSyncBadge();
+      setStatus(url ? 'Saved Google Sheets sync URL.' : 'Cleared Google Sheets sync URL.');
+    });
+
+    $('pushSheetBtn').addEventListener('click', async () => {
+      const url = localStorage.getItem(SYNC_URL_KEY) || $('syncUrlInput').value.trim();
+      if (!url) { alert('Save your Google Apps Script Web App URL first.'); return; }
+      syncStatus.textContent = 'Pushing…';
+      syncStatus.classList.remove('ok');
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ rows })
+        });
+        syncStatus.textContent = `Pushed ${rows.length} rows ✓`;
+        syncStatus.classList.add('ok');
+        setStatus(`Sent ${rows.length} families to Google Sheet.`);
+      } catch (err) {
+        syncStatus.textContent = 'Push failed';
+        alert('Failed to push to Google Sheet: ' + err.message);
+      }
+    });
+
+    $('pullSheetBtn').addEventListener('click', async () => {
+      const url = localStorage.getItem(SYNC_URL_KEY) || $('syncUrlInput').value.trim();
+      if (!url) { alert('Save your Google Apps Script Web App URL first.'); return; }
+      syncStatus.textContent = 'Pulling…';
+      syncStatus.classList.remove('ok');
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data || !Array.isArray(data.rows)) throw new Error('Unexpected response');
+        rows = data.rows.map(normalizeRow);
+        saveRows(`Pulled ${rows.length} families from Google Sheet.`);
+        render();
+        syncStatus.textContent = `Synced ${rows.length} rows ✓`;
+        syncStatus.classList.add('ok');
+      } catch (err) {
+        syncStatus.textContent = 'Pull failed';
+        alert('Failed to pull from Google Sheet: ' + err.message);
+      }
+    });
+
+    $('copyScriptBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('appsScriptCode').textContent);
+        $('copyScriptBtn').textContent = '✓ Copied!';
+        window.setTimeout(() => { $('copyScriptBtn').textContent = '📋 Copy Apps Script'; }, 1600);
+      } catch (_) {
+        alert('Please select and copy the script box manually.');
+      }
+    });
+
+    $('resetDataBtn').addEventListener('click', () => {
+      if (!confirm('Reset the list back to the original 137 families? All saved phone numbers and call marks will be cleared.')) return;
+      rows = DEFAULT_FAMILIES.map(normalizeRow);
+      saveRows('Reset to the original 137 families.');
+      render();
+      modal.classList.remove('show');
+    });
+
+    render();
+  </script>
+</body>
+
+</html>
